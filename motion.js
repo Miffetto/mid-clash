@@ -32,8 +32,10 @@
   // The sky is painted once per size. Only a few points of light twinkle in CSS.
   const sky = home.querySelector('.night-sky');
   const stars = sky.querySelector('canvas');
+  const cosmos = typeof makeCosmos === 'function' ? makeCosmos(home) : null;
   function drawStars(width, height) {
     if (!width || !height) {
+      cosmos?.reset();
       stars.width = stars.height = 0;
       sky.replaceChildren(stars);
       return;
@@ -141,6 +143,7 @@
   canvas.addEventListener('webglcontextrestored',showModel);
 
   function measure() {
+    cosmos?.layout();
     const dpr = Math.min(2, Math.max(1.25,window.devicePixelRatio || 1));
     size = Math.max(1,Math.min(1440,Math.round(jewel.clientWidth*dpr)));
     perspective = Math.max(1,jewel.clientWidth*2100/972);
@@ -157,8 +160,10 @@
     }
     if (!active || !inView || document.hidden) { last=0; return; }
     loadModel();
-    const dt = last ? Math.min((now-last)/1000,.065) : 0;
+    const elapsed = last ? (now-last)/1000 : 0;
+    const dt = Math.min(elapsed,.065);
     last = now;
+    if (page.dataset.theme === 'dark') cosmos?.advance(elapsed);
     phase += dt;
     // Damped motion uses elapsed time, so 60 Hz and 120 Hz have the same rhythm.
     const follow = 1-Math.exp(-dt*5.4);
@@ -215,6 +220,7 @@
   }
   document.addEventListener('visibilitychange',visibility);
   new ResizeObserver(measure).observe(document.body);
+  document.fonts.ready.then(measure);
   new IntersectionObserver(([entry])=>{
     inView=entry.isIntersecting;
     visibility();

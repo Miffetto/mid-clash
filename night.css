@@ -1,5 +1,5 @@
 /* The linen theme and the printed rules keep the original palette. */
-.night-sky{display:none}
+.night-sky,.cosmos{display:none}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.26s;animation-timing-function:ease-in-out}
 @media screen {
   :root[data-theme=dark]{
@@ -17,6 +17,7 @@
   [data-theme=dark] :is(#share,.watch,.pause){border-color:var(--rim);background-color:#f6edff08}
   [data-theme=dark] #home{
     --halo:76% 50%;
+    overflow:clip;
     color:var(--ink);
     background:
       radial-gradient(ellipse 32% 51% at var(--halo),#75132e59,transparent 95%),
@@ -77,6 +78,9 @@
   .meteor:after{inset:-1px 0;background:inherit;filter:blur(3px);opacity:.54}
 }
 @media screen and (prefers-reduced-motion:no-preference){
+  .live[data-theme=dark] .cosmos{
+    position:absolute;display:block;z-index:-2;pointer-events:none;transform:translate(-50%,-50%);
+  }
   .live .spark{animation:twinkle 5.4s ease-in-out infinite alternate}
   @keyframes twinkle{0%{opacity:.24;transform:scale(.62)}70%{opacity:.85;transform:scale(1)}100%{opacity:.54;transform:scale(.79)}}
 }
