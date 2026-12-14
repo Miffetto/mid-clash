@@ -259,30 +259,37 @@ small{color:#ababaf}
 @keyframes coverIn{from{clip-path:polygon(100% 0,100% 0,100% 100%,90% 100%)}to{clip-path:polygon(-5% 0,100% 0,100% 100%,-20% 100%)}}
 @keyframes glint{to{transform:translateX(460%) skewX(-22deg)}}
 
-.audio-controls{display:flex;align-items:center;gap:7px;--level:22%}
-#volume{width:clamp(65px,6.6vw,112px);height:42px;padding:0;cursor:pointer;margin:0;appearance:none;background:transparent;accent-color:var(--red)}
-#volume::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,#ff332d var(--level),#ffffff59 var(--level))}
-#volume::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(to right,#ff332d var(--level),#ffffff59 var(--level))}
-#volume::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:#fff;margin-top:-4.5px;border:0;border-radius:50%;box-shadow:0 0 0 3px #0002}
-#volume::-moz-range-thumb{width:13px;height:13px;background:#fff;border:0;border-radius:50%}
-#sound:not(.loaded){position:relative}
-#sound:not(.loaded):after{content:'';position:absolute;width:27px;height:2px;background:#ff413b;transform:rotate(-46deg);box-shadow:0 0 0 1px #0e0e0e}
-.soundtrack{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.65fr;gap:24px;padding:46px 0;align-items:center}
-.soundtrack h3{margin-bottom:10px}
-.soundtrack p{color:#ddd}
-.soundtrack a{display:inline-block;color:#ff635f;font-size:14px;padding-block:10px}
-.soundtrack a:hover{text-decoration:underline}
-#player{width:100%;height:166px;border:none;display:block}
-@media(max-width:1020px) and (min-width:941px){.tools #share{padding:0 12px}.tools #share span{display:none}}
-@media(max-width:740px){
- .soundtrack{grid-template-columns:1fr;gap:12px}
- #volume{width:clamp(50px,16vw,84px)}
- .audio-controls{gap:1px}
+#music{position:absolute;top:calc(100% + 10px);right:max(7%,(100vw - 1500px)/2);width:min(434px,94vw);max-height:calc(100dvh - var(--bar) - 24px);overflow:auto;background:#111114;border:1px solid #ffffff36;box-shadow:0 12px 40px #000b;border-radius:8px;padding:4px 16px 0}
+.music-head{display:flex;align-items:center;margin-right:-10px}
+.music-head strong{margin-right:auto;font-size:15px}
+.music-head button{width:44px}
+#music a{display:flex;align-items:center;font-size:13px;font-weight:650;color:#d4d4d6;min-height:44px}
+#music a:hover,.music-head button:hover{color:#ff6860}
+#player iframe{display:block;width:100%;height:120px;border:0}
+#player{background:#28282a}
+@media(max-width:740px){#music{right:3%}}
+@media(max-width:395px){#music{padding-inline:9px}h1{font-size:clamp(82px,min(25vw,13.3svh),110px)}}
+
+#rotate .pause{stroke-width:3}
+#rotate .play{fill:currentColor}
+#rotate.paused .pause,#rotate:not(.paused) .play{display:none}
+@media(max-width:420px){
+ .slider{gap:5px}
+ .counter{gap:6px;margin:0 3px}
+ .counter i{width:26px}
+ #character{font-size:10px;letter-spacing:.07em}
 }
-@media(max-width:375px){
- .bar .logo{font-size:20px;gap:6px}
- .bar .logo img{width:25px;height:25px}
- .tools{gap:0}
- #sound,#share,#burger{width:36px}
+@media(max-width:359px){
+ .counter i{width:12px}
+ .counter{font-size:11px;gap:4px}
+ .counter b{font-size:14px}
+ .slider button{width:38px;min-height:38px;height:38px}
+ #character{font-size:9px}
 }
-@media print{.soundtrack{display:none!important}}
+@media screen and (prefers-reduced-motion:no-preference){
+ #sparks:before,#sparks:after{content:'';position:absolute;pointer-events:none;will-change:opacity}
+ #sparks:before{inset:0;background:radial-gradient(ellipse 20% 39% at 45% 21%,#ff36183d,transparent 90%),radial-gradient(ellipse 25% 35% at 100% 42%,#ff452638,transparent 90%);animation:emberLight 4.8s ease-in-out infinite alternate}
+ #sparks:after{top:12%;right:1%;width:39%;height:65%;background:radial-gradient(ellipse at 98% 20%,#ff5a241f,transparent 53%);animation:emberLight 3s ease-in-out -1s infinite alternate-reverse}
+ #home.still #sparks i,#home.still #sparks:before,#home.still #sparks:after{animation-play-state:paused}
+}
+@keyframes emberLight{from{opacity:.12}to{opacity:.94}}

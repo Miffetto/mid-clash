@@ -39,12 +39,38 @@ trackSection();
 const names = ['Juggernaut', 'Shadow Fiend', 'Lina'];
 const covers = all('.art img');
 let cover = 0;
+const home = $('#home');
+const rotation = $('#rotate');
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let rotating = !motionPreference.matches;
+let visible = false;
+let rotationTimer;
+function scheduleCover() {
+  clearTimeout(rotationTimer);
+  const enabled = rotating && visible && !document.hidden;
+  home.classList.toggle('still', !enabled);
+  rotation.title = rotating ? 'Приостановить смену обложек' : 'Включить смену обложек';
+  rotation.setAttribute('aria-label', rotation.title);
+  rotation.classList.toggle('paused', !rotating);
+  $('#character').setAttribute('aria-live', rotating ? 'off' : 'polite');
+  if (enabled) rotationTimer = setTimeout(() => change(1), 10000);
+}
+rotation.onclick = () => {
+  rotating = !rotating;
+  scheduleCover();
+};
+motionPreference.addEventListener('change', () => {
+  rotating = !motionPreference.matches;
+  scheduleCover();
+});
+document.addEventListener('visibilitychange', scheduleCover);
 function change(direction) {
   cover = (cover + direction + covers.length) % covers.length;
   covers.forEach((img,i) => img.classList.toggle('shown', i === cover));
   $('#character').textContent = names[cover];
   $('.counter b').textContent = '0' + (cover + 1);
   $('.counter i').style.setProperty('--fraction', (cover + 1) / covers.length);
+  scheduleCover();
 }
 $('#prev').onclick = () => change(-1);
 $('#next').onclick = () => change(1);
@@ -67,7 +93,11 @@ for(let i = 0; i < 38; i++) {
     's;animation-delay:-' + Math.random()*10 + 's';
   sparks.append(spark);
 }
-new IntersectionObserver(([entry]) => sparks.hidden = !entry.isIntersecting).observe($('#home'));
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  sparks.hidden = !visible;
+  scheduleCover();
+}).observe(home);
 
 const input = $('.search input');
 const groups = all('.ban-group');
