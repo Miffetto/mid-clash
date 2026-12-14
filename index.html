@@ -15,6 +15,8 @@
   <link rel="preload" href="assets/jugg.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="audio.js"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -33,16 +35,10 @@
         <a href="#bans">Бан-лист</a>
       </nav>
       <div class="tools">
-        <button id="sound" aria-label="Саундтрек Dota 2" aria-expanded="false" aria-controls="music" title="Открыть саундтрек Dota 2"><i></i><i></i><i></i><i></i><i></i></button>
-        <section id="music" hidden aria-label="Музыкальный плеер">
-          <div class="music-head">
-            <strong>Саундтрек Dota 2</strong>
-            <button type="button" id="fold" aria-label="Свернуть плеер" title="Свернуть плеер"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13h14"/></svg></button>
-            <button type="button" id="stop" aria-label="Остановить музыку и закрыть" title="Остановить музыку и закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
-          </div>
-          <div id="player"></div>
-          <a href="https://valvestudioorchestra.bandcamp.com/album/the-dota-2-official-soundtrack" target="_blank" rel="noopener noreferrer">Valve Studio Orchestra на Bandcamp ↗</a>
-        </section>
+        <div class="audio-controls">
+          <input type="range" min="0" max="100" value="22" id="volume" aria-label="Громкость музыки">
+          <button id="sound" aria-label="Музыка Dota 2" title="Включить музыку" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+        </div>
         <button id="share" aria-label="Поделиться ссылкой"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span>Поделиться</span></button>
         <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
       </div>
@@ -153,6 +149,14 @@
       </div>
       <p class="result" role="status"></p>
       <button id="reset" hidden>Сбросить поиск</button>
+    </section>
+    <section class="wrap soundtrack" id="music" aria-label="Саундтрек турнира">
+      <div>
+        <h3>Музыка Dota 2</h3>
+        <p>Valve Studio Orchestra</p>
+        <a href="https://valvestudioorchestra.bandcamp.com/album/the-dota-2-official-soundtrack" target="_blank" rel="noopener noreferrer">Полный альбом на Bandcamp ↗</a>
+      </div>
+      <iframe id="player" title="Dota 2 — Valve Studio Orchestra на SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fvalvestudioorchestra%2Fsets%2Fthe-dota-2-official-soundtrack&amp;color=%23ef2525&amp;auto_play=false&amp;start_track=6&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
     </section>
   </main>
   <footer>
