@@ -130,51 +130,36 @@ $('#share').onclick = async () => {
   }
 };
 
-// Original ambient score. Start the audio graph only after an explicit click.
-let audio, timer, step = 0;
+// Load the official Bandcamp player on demand. Folding keeps the session alive.
 const sound = $('#sound');
-function score() {
-  const now = audio.currentTime;
-  const bass = [73.42, 65.41, 58.27, 55][Math.floor(step/4)%4];
-  const note = [293.66,440,523.25,392,349.23,293.66,220,261.63][step%8];
-  function voice(hz, length, volume, attack, type='sine', bend=1) {
-    const wave = audio.createOscillator(), gain = audio.createGain();
-    wave.type = type;
-    wave.frequency.setValueAtTime(hz,now);
-    wave.frequency.exponentialRampToValueAtTime(hz*bend,now+.25);
-    gain.gain.setValueAtTime(.0001,now);
-    gain.gain.exponentialRampToValueAtTime(volume,now+attack);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+length);
-    wave.connect(gain).connect(audio.destination);
-    wave.start(now);
-    wave.stop(now+length);
+const music = $('#music');
+const player = $('#player');
+function showMusic(open) {
+  if (open && !player.firstChild) {
+    const frame = document.createElement('iframe');
+    frame.title = 'The DOTA 2 Official Soundtrack — Valve Studio Orchestra';
+    frame.src = 'https://bandcamp.com/EmbeddedPlayer/album=3550292779/size=large/bgcol=333333/linkcol=ff706d/tracklist=false/artwork=small/transparent=true/';
+    player.append(frame);
+    sound.classList.add('loaded');
   }
-  if(step%4 === 0) {
-    voice(bass,9,.12,.8,'triangle');
-    voice(bass*1.5,8,.08,1.1);
-  }
-  if(step%2 === 0) voice(126,1.9,.13,.02,'sine',.36);
-  voice(note,4,.034,.045);
-  voice(note*2.002,2,.009,.025);
-  step++;
+  music.hidden = !open;
+  sound.setAttribute('aria-expanded', String(open));
+  sound.title = open ? 'Свернуть плеер' : 'Открыть саундтрек Dota 2';
 }
-sound.onclick = async () => {
-  try {
-    if (!audio) audio = new AudioContext();
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-      await audio.suspend();
-    } else {
-      await audio.resume();
-      score();
-      timer = setInterval(score, 1200);
-    }
-    sound.setAttribute('aria-pressed',String(!!timer));
-    sound.title = timer ? 'Выключить музыку' : 'Включить музыку';
-    notify(timer ? 'Музыка включена' : 'Музыка выключена');
-  } catch { notify('Воспроизведение недоступно'); }
+sound.onclick = () => showMusic(music.hidden);
+$('#fold').onclick = () => {
+  showMusic(false);
+  sound.focus();
 };
-document.addEventListener('visibilitychange', () => {
-  if (timer) document.hidden ? audio.suspend() : audio.resume();
+$('#stop').onclick = () => {
+  player.replaceChildren();
+  sound.classList.remove('loaded');
+  showMusic(false);
+  sound.focus();
+};
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !music.hidden) $('#fold').click();
+});
+document.addEventListener('click', event => {
+  if (!music.hidden && !music.contains(event.target) && !sound.contains(event.target)) showMusic(false);
 });

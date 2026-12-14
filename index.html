@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MID CLASH 2×2 — турнир по Dota 2 на миду</title>
-  <meta name="description" content="Правила MID CLASH по Dota 2. Два на два на миду до сноса башни, трёх убийств или 15-й минуты. Проверьте бан-лист героев и предметов.">
+  <title>MIDBLITZ 2×2 — турнир по Dota 2 на миду</title>
+  <meta name="description" content="Правила MIDBLITZ по Dota 2. Два на два на миду до сноса башни, трёх убийств или 15-й минуты. Проверьте бан-лист героев и предметов.">
   <meta name="theme-color" content="#09090b">
-  <meta property="og:title" content="MID CLASH 2×2 — турнир по Dota 2">
+  <meta property="og:title" content="MIDBLITZ 2×2 — турнир по Dota 2">
   <meta property="og:description" content="Только мид. Условия победы, правила и глобальный бан-лист.">
   <meta property="og:image" content="https://miffetto.github.io/mid-clash/assets/jugg.webp">
   <meta property="og:locale" content="ru_RU">
@@ -25,7 +25,7 @@
   <a class="skip" href="#victory">К регламенту</a>
   <header>
     <div class="wrap bar">
-      <a href="#home" class="logo" aria-label="Mid Clash — на главную"><img src="mark.svg" alt="" width="36" height="36"><span>MID CLASH</span></a>
+      <a href="#home" class="logo" aria-label="MIDBLITZ — на главную"><img src="mark.svg" alt="" width="36" height="36"><span>MIDBLITZ</span></a>
       <nav id="menu" aria-label="Разделы турнира">
         <a href="#home" aria-current="location">Главная</a>
         <a href="#victory">Условия победы</a>
@@ -33,7 +33,16 @@
         <a href="#bans">Бан-лист</a>
       </nav>
       <div class="tools">
-        <button id="sound" aria-label="Фоновая музыка" aria-pressed="false" title="Включить музыку"><i></i><i></i><i></i><i></i><i></i></button>
+        <button id="sound" aria-label="Саундтрек Dota 2" aria-expanded="false" aria-controls="music" title="Открыть саундтрек Dota 2"><i></i><i></i><i></i><i></i><i></i></button>
+        <section id="music" hidden aria-label="Музыкальный плеер">
+          <div class="music-head">
+            <strong>Саундтрек Dota 2</strong>
+            <button type="button" id="fold" aria-label="Свернуть плеер" title="Свернуть плеер"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13h14"/></svg></button>
+            <button type="button" id="stop" aria-label="Остановить музыку и закрыть" title="Остановить музыку и закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+          </div>
+          <div id="player"></div>
+          <a href="https://valvestudioorchestra.bandcamp.com/album/the-dota-2-official-soundtrack" target="_blank" rel="noopener noreferrer">Valve Studio Orchestra на Bandcamp ↗</a>
+        </section>
         <button id="share" aria-label="Поделиться ссылкой"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span>Поделиться</span></button>
         <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
       </div>
@@ -50,7 +59,7 @@
       <div class="wrap stage">
         <div class="intro">
           <div class="kicker"><i></i>Турнир по Dota 2</div>
-          <h1 aria-label="Mid Clash 2 на 2"><span>MID</span> <span>CLASH</span><img src="assets/duo.webp" alt="2 на 2"></h1>
+          <h1 aria-label="MIDBLITZ 2 на 2"><span>MID</span><span>BLITZ</span><img src="assets/duo.webp" alt="2 на 2"></h1>
           <ul class="stats">
             <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1m0-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/></svg>2 на 2</li>
             <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M3 3l4 1 11 12-2 2L4 7 3 3zm11 15 4-4m-1 3 4 4M14.5 10 20 4l1-1-4 1-4.5 4.5M9 13l-3 3 2 2 3-3m-5-1 4 4m-3-1-4 4"/></svg>Только мид</li>
@@ -147,9 +156,8 @@
     </section>
   </main>
   <footer>
-    <div class="wrap"><a href="#home" class="logo" aria-label="Mid Clash — на главную"><img src="mark.svg" alt="" width="36" height="36"><span>MID CLASH</span></a><small>Турнир сообщества. Dota 2 и игровые иконки принадлежат Valve.</small><a class="top" href="#home">Наверх <svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
+    <div class="wrap"><a href="#home" class="logo" aria-label="MIDBLITZ — на главную"><img src="mark.svg" alt="" width="36" height="36"><span>MIDBLITZ</span></a><small>Турнир сообщества. Dota 2 и игровые иконки принадлежат Valve.</small><a class="top" href="#home">Наверх <svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
   </footer>
   <div class="notice" role="status"></div>
 </body>
 </html>
-

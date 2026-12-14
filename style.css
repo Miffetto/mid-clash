@@ -37,7 +37,7 @@ nav a[aria-current]:after{transform:scaleX(1)}
 #sound i:nth-child(2){height:17px;animation-delay:-.33s}
 #sound i:nth-child(3){height:23px;animation-delay:-.5s}
 #sound i:nth-child(4){height:14px;animation-delay:-.2s}
-#sound[aria-pressed=true] i{background:#ff4038;animation-name:sound;animation-duration:.65s;animation-iteration-count:infinite;animation-direction:alternate}
+#sound.loaded i{background:#ff4038;animation-name:sound;animation-duration:.65s;animation-iteration-count:infinite;animation-direction:alternate}
 #share,.slider button,.btn{border:1px solid #ffffff59;background:#0a0a0c52;transition:border-color .2s,background-color .2s,transform .15s var(--ease)}
 #share{padding:0 20px;border-radius:5px}
 #burger{display:none}
@@ -57,7 +57,7 @@ nav a[aria-current]:after{transform:scaleX(1)}
 h1{font:400 clamp(141px,min(13.9vw,21svh),243px)/.94 Anton,Impact,sans-serif;letter-spacing:-.02em;position:relative;transform:skew(-8deg);margin:.16em 0 .19em .08em;width:max-content}
 h1 span{display:block;background:white url(assets/ink.webp) center/3.5em 2.26em;background-clip:text;color:transparent;animation:come .62s .05s var(--ease) both;padding:.05em;margin:-.05em}
 h1 span+span{animation-delay:.11s;background-position:bottom}
-h1 img{position:absolute;width:1.29em;top:.025em;left:1.38em;transform:skew(8deg) rotate(-5deg);filter:url(#brush) drop-shadow(0 3px 6px #080305bd);animation:slash .5s .24s var(--ease) both}
+h1 img{position:absolute;width:1.26em;top:.025em;left:1.38em;transform:skew(8deg) rotate(-5deg);filter:url(#brush) drop-shadow(0 3px 6px #080305bd);animation:slash .5s .24s var(--ease) both}
 .stats{gap:clamp(16px,1.5vw,25px);font-size:clamp(16px,1.2vw,21px);font-weight:700;animation:come .58s .16s var(--ease) both}
 .stats li{gap:10px}
 .stats li+li:before{content:'';height:1em;width:1px;background:#ffffff55;margin-right:clamp(6px,.8vw,15px)}
@@ -210,7 +210,7 @@ small{color:#ababaf}
  body{background:white}
  body *{color:black!important;font:10pt/1.35 Arial,sans-serif}
  header,#home,footer,#print,.skip,.search,.notice,#reset,.result,.icon,.content img,h2:before{display:none!important}
- main:before{content:'MID CLASH 2×2  /  DOTA 2  /  ТОЛЬКО МИД';font:bold 18pt Arial}
+ main:before{content:'MIDBLITZ 2×2  /  DOTA 2  /  ТОЛЬКО МИД';font:bold 18pt Arial}
  .content{width:100%;margin:0;padding:10pt 0;border-top:1px solid #222}
  h2{font:bold 15pt Arial}
  .rules,.ways{display:grid;gap:16pt;margin:12pt 0 0}
@@ -225,3 +225,13 @@ small{color:#ababaf}
  .content{break-inside:avoid}
 }
 
+#music{position:absolute;top:calc(100% + 10px);right:max(7%,(100vw - 1500px)/2);width:min(434px,94vw);max-height:calc(100dvh - var(--bar) - 24px);overflow:auto;background:#111114;border:1px solid #ffffff36;box-shadow:0 12px 40px #000b;border-radius:8px;padding:4px 16px 0}
+.music-head{display:flex;align-items:center;margin-right:-10px}
+.music-head strong{margin-right:auto;font-size:15px}
+.music-head button{width:44px}
+#music a{display:flex;align-items:center;font-size:13px;font-weight:650;color:#d4d4d6;min-height:44px}
+#music a:hover,.music-head button:hover{color:#ff6860}
+#player iframe{display:block;width:100%;height:120px;border:0}
+#player{background:#28282a}
+@media(max-width:740px){#music{right:3%}}
+@media(max-width:395px){#music{padding-inline:9px}h1{font-size:clamp(82px,min(25vw,13.3svh),110px)}}
