@@ -14,9 +14,12 @@
   <link rel="preload" href="assets/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/jugg.webp" as="image">
   <link rel="stylesheet" href="style.css?v=32e5c4a79185">
+  <link rel="stylesheet" href="heroes.css?v=dbd947dd1000">
   <script defer src="app.js?v=96fcae8e9ebd"></script>
   <script defer src="motion.js?v=9c3a53800242"></script>
   <script defer src="audio.js?v=92ade1925121"></script>
+  <script defer src="roster.js?v=a19c3ea11b2f"></script>
+  <script defer src="heroes.js?v=784f73643fb6"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -138,6 +141,13 @@
         <div class="search"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Поиск по бан-листу" placeholder="Найти героя или предмет" maxlength="80" autocomplete="off"></div>
       </div>
       <div class="ban-group"><h3>Запрещённые герои <sup>13</sup></h3>
+        <div class="pick-tools" hidden>
+          <p>Выберите героя, чтобы увидеть его способности и причину бана.</p>
+          <button type="button" class="voice-toggle" aria-pressed="true" aria-label="Реплики героев">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/></svg>
+            <span>Реплики вкл.</span>
+          </button>
+        </div>
         <ul class="portraits">
           <li data-alias="пугна пугня пугнарь"><img src="assets/pugna.webp" fetchpriority="low" alt="">Pugna</li>
           <li data-alias="бруда брудмазер брудматер паучиха"><img src="assets/broodmother.webp" fetchpriority="low" alt="">Broodmother</li>
@@ -170,8 +180,38 @@
     </section>
   </main>
   <footer>
-    <div class="wrap"><a href="#home" class="logo" aria-label="MIDBLITZ — на главную"><img src="mark.svg" alt="" width="36" height="36"><span>MIDBLITZ</span></a><small>Турнир сообщества. Dota 2 и игровые иконки принадлежат Valve.</small><a class="top" href="#home">Наверх <svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
+    <div class="wrap"><a href="#home" class="logo" aria-label="MIDBLITZ — на главную"><img src="mark.svg" alt="" width="36" height="36"><span>MIDBLITZ</span></a><small>Турнир сообщества. Dota 2, игровые иконки и реплики героев принадлежат Valve.</small><a class="top" href="#home">Наверх <svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
   </footer>
   <div class="notice" role="status"></div>
+  <dialog id="hero-dialog" aria-labelledby="hero-name">
+    <div class="hero-bar">
+      <div class="ban-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>Бан-лист</div>
+      <div class="pick-nav">
+        <button type="button" data-step="-1" aria-label="Предыдущий герой"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span id="hero-count"></span>
+        <button type="button" data-step="1" aria-label="Следующий герой"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <button type="button" id="hero-close" aria-label="Закрыть карточку" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+    </div>
+    <div class="hero-body" tabindex="0" role="region" aria-label="Разбор героя">
+      <div class="hero-info">
+        <div class="hero-art"><img alt="" width="400" height="250" id="hero-image"></div>
+        <div class="hero-copy">
+          <h3 id="hero-name" aria-live="polite"></h3>
+          <div class="voice-controls">
+            <button type="button" id="replay"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Повторить реплику</button>
+          </div>
+          <audio id="hero-voice" preload="none"></audio>
+          <p id="voice-error" role="status"></p>
+          <h4>Почему в бане <span>Разбор 2×2</span></h4>
+          <p id="hero-reason"></p>
+        </div>
+      </div>
+      <div class="hero-abilities">
+        <h4>Способности</h4>
+        <ul id="hero-skills"></ul>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
