@@ -1,4 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 100" role="img" aria-label="MIDBLITZ">
-  <path fill="#b10d1c" d="M2 76V0L19 8 29 35 41 18 53 24V100L37 92V54L28 67 18 42V84Z"/>
-  <path fill="#ed202b" fill-rule="evenodd" d="M59 24L110 0V34L100 44 110 47V76L59 100ZM76 33V46L93 38V25ZM76 61V74L93 66V53Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="MIDBLITZ">
+  <path fill="#c4101e" fill-rule="evenodd" d="M0 93V7H20L41 44 61 7H84L41 83 21 49V93ZM92 7H120V43L109 50 120 57V93H44L55 74H100V59H64L74 41H100V26H81Z"/>
 </svg>
