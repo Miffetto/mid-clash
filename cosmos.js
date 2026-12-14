@@ -10,8 +10,8 @@ function makeCosmos(home) {
   const tag = intro.querySelector('.kicker');
   const title = intro.querySelector('h1');
   const names = ['black-hole','pulsar','quasar'];
-  const interval = 20, arrival = 1.6, steady = 10, oscillation = 1.6;
-  const pulseAt = arrival + steady, fallAt = pulseAt + oscillation;
+  const interval = 20, arrival = 1.6, steady = 11.6;
+  const fallAt = arrival + steady;
   let clock = -1.3, prepare = null, draw = null, width = 0, lost = false;
 
   // Anchor the orbit in the negative space next to the format line. The scale
@@ -61,11 +61,9 @@ function makeCosmos(home) {
     if (t >= fallAt + 1.65) { hide(); return; }
     const kind = Math.floor(clock / interval) % names.length;
     const grow = smooth(t / arrival);
-    const pulse = Math.max(0, Math.min(1, (t - pulseAt) / oscillation));
-    const wave = Math.sin(pulse * 4 * Math.PI) * Math.sin(pulse * Math.PI);
     const fall = smooth((t - fallAt) / .86);
     const echo = Math.max(0, (t - fallAt - .61) / 1.04);
-    const scale = (.12 + .88 * grow) * (1 + .115 * wave) * (1 - fall);
+    const scale = (.12 + .88 * grow) * (1 - fall);
     if (view.width !== width) {
       view.width = width;
       view.height = Math.round(width * .56);
