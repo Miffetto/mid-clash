@@ -44,68 +44,6 @@ addEventListener('scroll', trackSection, {passive:true});
 addEventListener('resize', trackSection);
 trackSection();
 
-const names = ['Juggernaut', 'Shadow Fiend', 'Lina'];
-const covers = all('.art img');
-let cover = 0;
-const home = $('#home');
-const rotation = $('#rotate');
-const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-let rotating = !motionPreference.matches;
-let visible = false;
-let rotationTimer;
-function scheduleCover() {
-  clearTimeout(rotationTimer);
-  const enabled = rotating && visible && !document.hidden;
-  home.classList.toggle('still', !enabled);
-  rotation.title = rotating ? 'Приостановить смену обложек' : 'Включить смену обложек';
-  rotation.setAttribute('aria-checked', String(rotating));
-  $('#character').setAttribute('aria-live', rotating ? 'off' : 'polite');
-  if (enabled) rotationTimer = setTimeout(() => change(1), 10000);
-}
-rotation.onclick = () => {
-  rotating = !rotating;
-  scheduleCover();
-};
-motionPreference.addEventListener('change', () => {
-  rotating = !motionPreference.matches;
-  scheduleCover();
-});
-document.addEventListener('visibilitychange', scheduleCover);
-function change(direction) {
-  cover = (cover + direction + covers.length) % covers.length;
-  covers.forEach((img,i) => img.classList.toggle('shown', i === cover));
-  $('#character').textContent = names[cover];
-  $('.counter b').textContent = '0' + (cover + 1);
-  $('.counter i').style.setProperty('--fraction', (cover + 1) / covers.length);
-  scheduleCover();
-}
-$('#prev').onclick = () => change(-1);
-$('#next').onclick = () => change(1);
-let start;
-$('#home').addEventListener('touchstart', event => {
-  start = event.touches.length === 1 ? event.touches[0] : null;
-},{passive:true});
-$('#home').addEventListener('touchend', event => {
-  if (!start) return;
-  const dx = event.changedTouches[0].clientX - start.clientX;
-  const dy = event.changedTouches[0].clientY - start.clientY;
-  if (Math.abs(dx) > Math.max(55, 2 * Math.abs(dy))) change(dx > 0 ? -1 : 1);
-  start = null;
-},{passive:true});
-const sparks = $('#sparks');
-for(let i = 0; i < 38; i++) {
-  const spark = document.createElement('i');
-  spark.style.cssText = 'left:' + Math.random()*98 + '%;top:' + (30 + Math.random()*66) +
-    '%;width:' + (2 + Math.random()*7) + 'px;animation-duration:' + (4 + Math.random()*7) +
-    's;animation-delay:-' + Math.random()*10 + 's';
-  sparks.append(spark);
-}
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  sparks.hidden = !visible;
-  scheduleCover();
-}).observe(home);
-
 const limit = Number($('#mmr').dataset.limit);
 const ratings = all('.mmr-fields input');
 const ratingResult = $('#mmr-sum');
@@ -131,6 +69,7 @@ function checkRatings() {
       'лимит превышен на ' + formatRating(sum - limit) + ' MMR';
     message = formatRating(sum) + ' MMR — ' + verdict + '.';
   }
+  document.querySelector('#mmr').dataset.state = state;
   ratingResult.dataset.state = state;
   ratingResult.textContent = message;
 }

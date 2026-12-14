@@ -6,7 +6,7 @@
 .pick-tools {
   justify-content:space-between;
   flex-wrap:wrap;
-  margin:-5px 0 20px;
+  margin:-7px 0 22px;
   color:var(--muted);
   font-size:14px;
 }
@@ -15,13 +15,13 @@
   min-height:40px;
   font-size:13px;
   font-weight:700;
-  border-radius:5px;
+  border-radius:20px;
   border:1px solid var(--line);
-  background:#ffffff06;
-  color:#faf9f7;
+  background:#ffffff55;
+  color:var(--ink);
 }
 .voice-toggle[aria-pressed=true] .sound-off,.voice-toggle[aria-pressed=false] .sound-on {display:none}
-.voice-toggle[aria-pressed=true] svg {color:#ff6961}
+.voice-toggle[aria-pressed=true] svg {color:var(--ruby)}
 .hero-pick {display:block;position:relative;text-align:left;width:100%}
 .hero-pick:after {
   content:"";
@@ -41,32 +41,32 @@ html:has(#hero-dialog[open]) {overflow:hidden}
   max-height:92dvh;
   padding:0;
   overflow:hidden;
-  color:#faf9f7;
-  background:#121215;
-  border:1px solid #ffffff30;
-  border-radius:12px;
-  box-shadow:0 32px 100px #000b;
+  color:var(--ink);
+  background:#fcfaf7;
+  border:1px solid var(--line);
+  border-radius:23px;
+  box-shadow:0 32px 100px #27130833;
 }
 #hero-dialog[open] {display:flex;flex-direction:column}
-#hero-dialog::backdrop {background:#040405d9;backdrop-filter:blur(7px)}
+#hero-dialog::backdrop {background:#28211e7d;backdrop-filter:blur(7px)}
 .hero-bar {
   flex:none;
   min-height:58px;
   padding:0 12px 0 24px;
   border-bottom:1px solid var(--line);
-  background:#0d0d0f;
+  background:#faf8f5;
   justify-content:space-between;
 }
 .hero-bar button {display:grid;place-items:center;width:44px;height:44px;border-radius:4px}
 #hero-dialog button:focus-visible {outline-offset:-2px}
-.ban-mark {font:700 15px Oswald,sans-serif;letter-spacing:.07em;text-transform:uppercase}
-.ban-mark svg {color:#ff5652}
+.ban-mark {font:700 15px Manrope,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.ban-mark svg {color:var(--ruby)}
 .pick-nav {margin-left:auto;gap:0}
 #hero-count {min-width:56px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 #hero-close {margin-left:8px;border-left:1px solid var(--line)}
-.hero-body {overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:39% 61%;height:675px}
+.hero-body {overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:39% 61%;height:min(675px,80dvh)}
 .hero-body:focus-visible {outline-offset:-2px}
-.hero-info {background:#0c0c0f}
+.hero-info {background:#f4f0ea}
 .hero-art {
   position:relative;
   background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--tone) 38%,transparent),transparent 74%);
@@ -80,31 +80,31 @@ html:has(#hero-dialog[open]) {overflow:hidden}
   font:700 12px Manrope,sans-serif;
   text-transform:uppercase;
   letter-spacing:.09em;
-  color:var(--tone);
+  color:color-mix(in srgb,var(--tone) 40%,#110f0d);
 }
 .hero-copy {padding:6px 28px 30px}
 #hero-name {font-size:clamp(30px,4vw,40px);margin-bottom:18px}
 .voice-controls {margin-bottom:24px;gap:8px}
 .voice-controls .voice-toggle {min-width:42px;padding:0;justify-content:center}
 .voice-controls .voice-toggle span {display:none}
-.voice-controls .voice-toggle[aria-pressed=true] svg,#replay svg {color:var(--tone)}
-#replay.speaking {border-color:var(--tone)}
+.voice-controls .voice-toggle[aria-pressed=true] svg,#replay svg {color:color-mix(in srgb,var(--tone) 40%,#110f0d)}
+#replay.speaking {border-color:color-mix(in srgb,var(--tone) 40%,#110f0d)}
 #replay:disabled {opacity:.55;cursor:default}
-#voice-error:not(:empty) {font-size:13px;color:#ff948d;margin:-12px 0 12px}
-#hero-dialog h4 {font:700 22px/1.2 Oswald,sans-serif;text-transform:uppercase;margin:0 0 12px}
-#hero-dialog h4 span {display:inline-block;color:var(--tone);margin-left:4px;font:700 12px Manrope,sans-serif;vertical-align:middle}
-#hero-reason {font-size:15px;line-height:1.55;color:#dedee1}
+#voice-error:not(:empty) {font-size:13px;color:var(--ruby);margin:-12px 0 12px}
+#hero-dialog h4 {font:800 23px/1.2 Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 12px}
+#hero-dialog h4 span {display:inline-block;color:color-mix(in srgb,var(--tone) 40%,#110f0d);margin-left:4px;font:700 12px Manrope,sans-serif;vertical-align:middle}
+#hero-reason {font-size:15px;line-height:1.55;color:#383431}
 .hero-abilities {padding:26px 30px}
 #hero-skills li {display:flex;gap:15px;padding:14px 0;align-items:flex-start}
-#hero-skills li+li {border-top:1px solid #ffffff16}
+#hero-skills li+li {border-top:1px solid var(--line)}
 #hero-skills li:last-child {padding-bottom:0}
-#hero-skills img {border-radius:5px;flex:none;box-shadow:0 0 0 1px #ffffff20;margin-top:3px}
+#hero-skills img {border-radius:20px;flex:none;box-shadow:0 0 0 1px #ffffff20;margin-top:3px}
 #hero-skills strong {font-size:16px;line-height:1.25}
-#hero-skills small {display:inline-block;margin-left:10px;font-size:12px;font-weight:700;color:var(--tone)}
-#hero-skills p {font-size:14px;line-height:1.48;margin-top:3px;color:#c9c9cf}
+#hero-skills small {display:inline-block;margin-left:10px;font-size:12px;font-weight:700;color:color-mix(in srgb,var(--tone) 40%,#110f0d)}
+#hero-skills p {font-size:14px;line-height:1.48;margin-top:3px;color:#4c4845}
 @media (hover:hover) {
   .hero-pick:hover:after {background-color:#cc211d}
-  .hero-bar button:hover,.voice-toggle:hover,#replay:enabled:hover {background:#ffffff14}
+  .hero-bar button:hover,.voice-toggle:hover,#replay:enabled:hover {background:#1714130c}
 }
 @media (max-width:800px) {
   .hero-copy {padding:4px 18px 22px}
@@ -114,7 +114,7 @@ html:has(#hero-dialog[open]) {overflow:hidden}
   #hero-skills img {width:40px;height:40px}
 }
 @media (max-width:700px) {
-  #hero-dialog {width:min(480px,96vw);max-height:95vh;max-height:95dvh}
+  #hero-dialog {width:min(480px,96vw);max-height:95vh;max-height:calc(95dvh - 50px)}
   .hero-bar {padding:0 5px 0 12px;min-height:50px;gap:2px}
   .ban-mark {font-size:13px;gap:5px}
   #hero-close {margin-left:0}
@@ -127,10 +127,25 @@ html:has(#hero-dialog[open]) {overflow:hidden}
   .hero-pick:after {width:20px;height:20px;background-size:14px}
 }
 @media (prefers-reduced-motion:no-preference) {
-  #hero-dialog[open],#hero-dialog[open]::backdrop {animation:open-card .18s ease-out}
+  #hero-dialog[open],#hero-dialog[open]::backdrop {animation:open-card .3s var(--ease)}
   @keyframes open-card {from {opacity:0}}
 }
 @media print {
   .pick-tools,#hero-dialog[open],#hero-dialog::backdrop,.hero-pick:after {display:none}
   html:has(#hero-dialog[open]) {overflow:visible}
+}
+
+.pick-tools p{margin:0;font-size:15px}
+.hero-pick img{transition:filter .25s,transform .4s var(--ease),box-shadow .3s}
+.hero-pick:after{right:7px;top:7px;border-radius:50%;transition:background-color .25s,transform .28s var(--ease)}
+.voice-toggle,.hero-bar button,#replay{min-height:44px}
+#hero-skills img{border-radius:9px}
+@media(hover:hover){
+  .hero-pick:hover{color:var(--ruby)}
+  .hero-pick:hover img{transform:translateY(-4px);filter:saturate(1.15);box-shadow:0 10px 24px #41110926}
+  .hero-pick:hover:after{transform:translateY(-4px)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  #hero-dialog[open]{animation:present .32s var(--ease)}
+  @keyframes present{from{opacity:0;transform:translateY(12px) scale(.98)}}
 }
