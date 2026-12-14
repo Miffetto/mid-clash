@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MIDBLITZ 2×2 — турнир по Dota 2 на миду</title>
-  <meta name="description" content="MIDBLITZ по Dota 2. Два на два на миду, до 10 000 MMR на команду. 19 декабря в 17:00 МСК на Twitch-канале Lakich_GG.">
+  <title>MIDBLITZ S1 — турнир 2×2 по Dota 2 на миду</title>
+  <meta name="description" content="MIDBLITZ S1 по Dota 2. Два на два на миду, до 10 000 MMR на команду. 19 декабря в 17:00 МСК на Twitch-канале Lakich_GG.">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f8f6f3">
-  <meta property="og:title" content="MIDBLITZ 2×2 — турнир по Dota 2">
+  <meta property="og:title" content="MIDBLITZ S1 — турнир 2×2 по Dota 2">
   <meta property="og:description" content="Только мид. До 10 000 MMR на команду. 19 декабря в 17:00 МСК на Twitch-канале Lakich_GG.">
   <meta property="og:image" content="https://miffetto.github.io/mid-clash/assets/midblitz.jpg">
   <meta property="og:image:alt" content="MIDBLITZ — 19 декабря в 17:00 МСК, Twitch Lakich_GG">
   <meta property="og:locale" content="ru_RU">
-  <link rel="icon" href="mark.svg">
+  <link rel="icon" href="mark.svg?v=d179ba8e16be">
   <link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ruby.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=cc4fc2d15015">
+  <link rel="stylesheet" href="style.css?v=f2209ca32b8f">
   <link rel="stylesheet" href="heroes.css?v=51cba33e7a1a">
-  <script defer src="app.js?v=a0072c140f68"></script>
+  <script defer src="app.js?v=161a41aee25c"></script>
   <script defer src="ruby.js?v=f0c7169c0e8d"></script>
   <script defer src="motion.js?v=939defd7265c"></script>
   <script defer src="audio.js?v=11d4c37df3c2"></script>
@@ -27,7 +28,7 @@
   <a class="skip" href="#join">К регламенту</a>
   <header>
     <div class="wrap bar">
-      <a href="#home" class="logo" aria-label="MIDBLITZ — на главную"><img src="mark.svg" alt="" width="30" height="30"><span>MIDBLITZ</span></a>
+      <a href="#home" class="logo" aria-label="MIDBLITZ S1 — на главную"><img src="mark.svg?v=d179ba8e16be" alt="" width="32" height="29"><span>MIDBLITZ S1</span></a>
       <nav id="menu" aria-label="Разделы турнира">
         <a href="#home" aria-current="location">Главная</a>
         <a href="#join">Участие</a>
@@ -48,7 +49,7 @@
       </div>
     </div>
   </header>
-  <main>
+  <main data-brand="MIDBLITZ S1">
     <section id="home" aria-label="Турнир">
       <div class="wrap stage">
         <div class="scene" aria-hidden="true">
@@ -108,7 +109,7 @@
 </div>
         <div class="intro">
           <p class="kicker"><span>Dota 2</span><i>/</i><span>2×2</span><i>/</i><span>Только мид</span></p>
-          <h1 aria-label="MIDBLITZ"><svg class="word" viewBox="0 0 722 160" fill="currentColor" aria-hidden="true">
+          <h1 aria-label="MIDBLITZ S1"><svg class="word" viewBox="0 0 722 160" fill="currentColor" aria-hidden="true">
  <path d="M0 160V0h44l28 84L100 0h44v160h-34V66L80 152H64L34 66v94zm151 0V0h36v160z"/>
  <path fill-rule="evenodd" d="M194 0h46c43 0 64 28 64 80s-21 80-64 80h-46zm36 32v96h10c17 0 27-16 27-48s-10-48-27-48zm80-32h53c31 0 46 17 46 41 0 16-6 28-18 35 15 6 23 19 23 38 0 29-19 46-48 46h-56zm35 31v32h14c9 0 15-6 15-16 0-11-6-16-15-16zm0 61v37h16c10 0 16-7 16-18 0-12-6-19-16-19z"/>
  <path d="M420 0h36v127h43v33h-79zm85 0h36v160h-36zm41 0h89v33h-27v127h-35V33h-27zm94 0h82v31l-46 96h46v33h-86v-30l47-97h-43z"/>
@@ -135,7 +136,11 @@
       <div class="heading"><h2>Как участвовать</h2><button id="print"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zm11-3h1"/></svg>Распечатать правила</button></div>
       <ol class="steps">
           <li>
-            <div class="step-copy"><h3>Напишите организатору</h3><p>Чтобы зарегистрировать команду, отправьте личное сообщение в Telegram.</p></div>
+            <div class="step-copy">
+              <h3>Напишите организатору</h3>
+              <p>Для регистрации напишите в личные сообщения в Telegram. Телефон и название банка на этом этапе не нужны.</p>
+              <a class="data-link" href="privacy.html#registration">Как обрабатываются данные участников</a>
+            </div>
             <a class="channel registrar" href="https://t.me/MaribuUs" target="_blank" rel="noopener noreferrer" aria-label="Написать @MaribuUs в Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 3.3c-.2-.3-.6-.4-1.2-.2L2.1 10.4c-1.5.6-1.4 1.4-.2 1.8l4.7 1.5L18 6.5c.6-.4.8 0 .4.3l-9.2 8.3-.4 4.8c.5 0 .7-.2 1-.5l2.4-2.4 5 3.7c.9.5 1.5.2 1.7-.8L22 4.6c.1-.5 0-1-.2-1.3Z"/></svg>@MaribuUs <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           </li>
           <li>
@@ -248,7 +253,18 @@
     </section>
   </main>
   <footer>
-    <div class="wrap"><a href="#home" class="logo" aria-label="MIDBLITZ — на главную"><img src="mark.svg" alt="" width="30" height="30"><span>MIDBLITZ</span></a><small>Турнир сообщества. Dota 2, игровые иконки и реплики героев принадлежат Valve.</small><a class="top" href="#home">Наверх <svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
+    <div class="wrap">
+      <a href="#home" class="logo" aria-label="MIDBLITZ S1 — на главную"><img src="mark.svg?v=d179ba8e16be" alt="" width="32" height="29"><span>MIDBLITZ S1</span></a>
+      <div class="public-info">
+        <div class="legal-links">
+          <a href="privacy.html">Конфиденциальность</a>
+          <a href="terms.html">Условия использования</a>
+          <a href="privacy.html#storage">Настройки и cookie</a>
+        </div>
+        <small>Турнир сообщества. Dota 2, игровые иконки и реплики героев принадлежат Valve.</small>
+      </div>
+      <a class="top" href="#home">Наверх <svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+    </div>
   </footer>
   <div class="notice" role="status"></div>
   <dialog id="hero-dialog" aria-labelledby="hero-name">

@@ -134,7 +134,8 @@ function notify(text) {
   timeout = setTimeout(() => el.classList.remove('active'), 2400);
 }
 $('#share').onclick = async () => {
-  const url = location.protocol === 'file:' ? 'https://miffetto.github.io/mid-clash/' : location.href;
+  const base = location.protocol === 'file:' ? 'https://miffetto.github.io/mid-clash/' : location.origin + location.pathname;
+  const url = base + (sections.some(section => '#' + section.id === location.hash) || location.hash === '#mmr' ? location.hash : '');
   try {
     if (navigator.share && matchMedia('(pointer:coarse)').matches) {
       await navigator.share({title:document.title, url});
