@@ -29,6 +29,84 @@
     running.clear();
   }
 
+  // The sky is painted once per size. Only a few points of light twinkle in CSS.
+  const sky = home.querySelector('.night-sky');
+  const stars = sky.querySelector('canvas');
+  function drawStars(width, height) {
+    if (!width || !height) {
+      stars.width = stars.height = 0;
+      sky.replaceChildren(stars);
+      return;
+    }
+    const scale = Math.min(2, devicePixelRatio || 1);
+    stars.width = Math.round(width * scale);
+    stars.height = Math.round(height * scale);
+    const ctx = stars.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(scale, scale);
+    // Keep the constellations stable on reload and as the mobile toolbar moves.
+    let seed = 19341;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const mobile = width <= 740;
+    const count = Math.min(560, Math.round(width * height / (mobile ? 2900 : 4900)));
+    for (let i = 0; i < count; i++) {
+      const x = random(), y = random(), power = random() ** 3;
+      const nearText = mobile ? y > .48 : x > .05 && x < .51 && y > .19 && y < .85;
+      ctx.globalAlpha = (.32 + .65 * power) * (nearText || y < .1 ? .35 : 1);
+      ctx.fillStyle = ['#d3dfff','#fff6eb','#cdcfff','#ffd3cc'][i % 4];
+      ctx.beginPath();
+      ctx.arc(x * width, y * height, .48 + .74 * power, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    sky.querySelectorAll('.spark').forEach(el => el.remove());
+    const points = mobile ? [[9,19],[91,35],[17,46]] :
+      [[4,38],[33,15],[54,59],[63,22],[94,35],[89,76]];
+    for (const [x,y] of points) {
+      const star = document.createElement('i');
+      star.className = 'spark';
+      star.style.left = x + '%';
+      star.style.top = y + '%';
+      star.style.animationDelay = -random() * 10 + 's';
+      sky.append(star);
+    }
+  }
+  new ResizeObserver(([entry]) => {
+    drawStars(entry.contentRect.width, entry.contentRect.height);
+  }).observe(sky);
+
+  // Arm once at the top. A long downward swipe must not create repeated bursts.
+  let armed = scrollY <= 6 && (!location.hash || location.hash === '#home');
+  function shower() {
+    if (scrollY <= 6) { armed = true; return; }
+    if (!armed || scrollY < 28) return;
+    armed = false;
+    if (!active || document.hidden || page.dataset.theme !== 'dark' ||
+        !sky.animate || sky.querySelector('.meteor') || scrollY > home.offsetHeight) return;
+    const small = innerWidth <= 740;
+    const paths = small ? [[26,10,34],[106,20,37],[22,31,42],[95,39,33]] :
+      [[64,10,37],[21,4,39],[102,23,35],[60,47,37],[10,44,38],[97,64,33]];
+    paths.forEach(([x,y,angle], i) => {
+      const trail = document.createElement('i');
+      trail.className = 'meteor';
+      trail.style.left = x + '%';
+      trail.style.top = y + '%';
+      trail.style.width = (10 + i % 3 * 3) + 'vmin';
+      sky.append(trail);
+      const rotate = 'rotate(-' + angle + 'deg)';
+      const flight = trail.animate([
+        {transform:rotate + ' translateX(0)',opacity:0},
+        {opacity:.94,offset:.21},
+        {opacity:.68,offset:.56},
+        {transform:rotate + ' translateX(-' + (32 + i % 3 * 6) + 'vmin)',opacity:0}
+      ], {duration:690 + (i % 3) * 55,delay:i*76,easing:'linear'});
+      running.add(flight);
+      flight.onfinish = flight.oncancel = () => {
+        running.delete(flight);
+        trail.remove();
+      };
+    });
+  }
+
   const floating = jewel.querySelector('.floating');
   const canvas = jewel.querySelector('.crystal');
   const ground = jewel.querySelector('.optics');
@@ -129,7 +207,7 @@
   home.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse') dim(); });
   addEventListener('blur',dim);
   addEventListener('resize',measure);
-  addEventListener('scroll',()=>{scrolled=true; schedule();},{passive:true});
+  addEventListener('scroll',()=>{scrolled=true; shower(); schedule();},{passive:true});
   function visibility() {
     if (!inView || document.hidden) { dim(); last=0; }
     home.classList.toggle('offstage',!inView || document.hidden);

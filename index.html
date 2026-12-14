@@ -7,6 +7,7 @@
   <meta name="description" content="MIDBLITZ S1 по Dota 2. Два на два на миду, до 10 000 MMR на команду. 19 декабря в 17:00 МСК на Twitch-канале Lakich_GG.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ebe1d6">
+  <script src="theme.js?v=275aeae09b0e"></script>
   <meta property="og:title" content="MIDBLITZ S1 — турнир 2×2 по Dota 2">
   <meta property="og:description" content="Только мид. До 10 000 MMR на команду. 19 декабря в 17:00 МСК на Twitch-канале Lakich_GG.">
   <meta property="og:image" content="https://miffetto.github.io/mid-clash/assets/midblitz.jpg">
@@ -15,12 +16,13 @@
   <link rel="icon" href="mark.svg?v=46e47cec2715">
   <link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ruby.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=b1c71eb0c02f">
+  <link rel="stylesheet" href="style.css?v=8c8f380c185f">
   <link rel="stylesheet" href="heroes.css?v=b4e173823317">
+  <link rel="stylesheet" href="night.css?v=05cec34d1d25">
   <script defer src="app.js?v=161a41aee25c"></script>
   <script defer src="ruby.js?v=f0c7169c0e8d"></script>
-  <script defer src="motion.js?v=939defd7265c"></script>
-  <script defer src="audio.js?v=11d4c37df3c2"></script>
+  <script defer src="motion.js?v=679d486d2912"></script>
+  <script defer src="audio.js?v=3d17bf123a98"></script>
   <script defer src="roster.js?v=a19c3ea11b2f"></script>
   <script defer src="heroes.js?v=784f73643fb6"></script>
 </head>
@@ -37,13 +39,11 @@
         <a href="#bans">Бан-лист</a>
       </nav>
       <div class="tools">
-        <div id="audio-panel">
-          <label class="volume"><input id="level" type="range" min="0" max="100" step="1" value="34" aria-label="Громкость музыки"></label>
-          <button type="button" id="sound" aria-label="Включить музыку" title="Включить музыку · First Light Particles">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg>
-          </button>
-          <audio id="theme" preload="none" loop playsinline src="assets/first-light.mp3"></audio>
-        </div>
+        <button type="button" id="theme-toggle" aria-label="Тёмная тема" aria-pressed="false"></button>
+        <button type="button" id="sound" aria-label="Включить музыку">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <audio id="theme" preload="none" loop playsinline src="assets/osmotic-memory.mp3"></audio>
         <button id="share" aria-label="Поделиться ссылкой"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span>Поделиться</span></button>
         <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
       </div>
@@ -51,6 +51,7 @@
   </header>
   <main data-brand="MIDBLITZ S1">
     <section id="home" aria-label="Турнир">
+      <div class="night-sky" aria-hidden="true"><canvas></canvas></div>
       <div class="wrap stage">
         <div class="scene" aria-hidden="true">
   <div class="beam"></div>

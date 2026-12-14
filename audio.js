@@ -3,34 +3,30 @@
   const track = document.querySelector('#theme');
   const speech = document.querySelector('#hero-voice');
   const button = document.querySelector('#sound');
-  const slider = document.querySelector('#level');
-  const panel = document.querySelector('#audio-panel');
-  let desired = true, level = 34, waiting = false, duck = false;
-  let request = 0, fade, hideTimer;
+  // Both masters are at -24 LUFS. Lower the former 34% player level by 15%.
+  const level = .34 * .85;
+  let desired = true, waiting = false, duck = false;
+  let request = 0, fade;
   try {
     desired = localStorage.getItem('midblitz-sound') !== 'off';
-    const saved = Number(localStorage.getItem('midblitz-volume'));
-    if (saved > 0 && saved <= 100) level = saved;
+    localStorage.removeItem('midblitz-volume');
   } catch {}
   function save() {
     try {
       localStorage.setItem('midblitz-sound', desired ? 'on' : 'off');
-      localStorage.setItem('midblitz-volume', String(level));
     } catch {}
   }
   function update() {
+    track.muted = !desired;
     const on = desired && !track.paused && !track.error;
     const label = on ? 'Выключить музыку' : 'Включить музыку';
     button.classList.toggle('on', on);
     button.setAttribute('aria-label', label);
-    button.title = label + ' · First Light Particles';
-    slider.value = desired ? level : 0;
-    slider.setAttribute('aria-valuetext', slider.value + '%');
-    slider.style.setProperty('--amount', slider.value + '%');
+    button.title = label + ' · Osmotic Memory';
   }
   function volume(smooth = false) {
     cancelAnimationFrame(fade);
-    const target = level / 100 * (duck ? .22 : 1);
+    const target = level * (duck ? .22 : 1);
     if (!smooth || document.hidden) { track.volume = target; return; }
     const start = performance.now(), initial = track.volume;
     function tick(t) {
@@ -51,6 +47,7 @@
     const token = ++request;
     waiting = false;
     if (track.error) track.load();
+    track.muted = false;
     volume();
     try {
       await track.play();
@@ -65,41 +62,19 @@
     update();
   }
   function unlock(event) {
-    if (!waiting || !desired || panel.contains(event.target) || !event.isTrusted ||
+    if (!waiting || !desired || button.contains(event.target) || !event.isTrusted ||
         event.altKey || event.ctrlKey || event.metaKey || event.key === 'Escape') return;
     start();
   }
   // An intentional mute persists. Browser policy blocking initial playback does not count as a mute.
   document.addEventListener('click',unlock,true);
   document.addEventListener('keydown',unlock,true);
-  function showVolume() {
-    if (!matchMedia('(max-width:1000px)').matches) return;
-    panel.classList.add('show');
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(()=>panel.classList.remove('show'),3000);
-  }
-  document.addEventListener('pointerdown', event=>{
-    if (!panel.contains(event.target)) panel.classList.remove('show');
-  });
   button.onclick = () => {
     desired = track.paused || !desired;
     if (desired) start(true);
     else stop();
     save();
-    showVolume();
   };
-  slider.addEventListener('input',()=>{
-    showVolume();
-    const amount = Number(slider.value);
-    desired = amount > 0;
-    if (desired) {
-      level = amount;
-      volume();
-      if (track.paused) start(true);
-    } else stop();
-    update();
-    save();
-  });
   for (const event of ['play','playing','pause','error']) track.addEventListener(event,update);
   for (const event of ['playing','pause','ended','error']) speech.addEventListener(event,()=>{
     duck = !speech.paused && !speech.ended && !speech.error;
@@ -113,4 +88,5 @@
   addEventListener('pageshow',e=>{ if(e.persisted && desired) start(); });
   update();
   if (desired) start();
+  else volume();
 })();
