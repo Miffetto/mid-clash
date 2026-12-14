@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MID CLASH 2×2 — турнир по Dota 2 на миду</title>
+  <meta name="description" content="Правила MID CLASH по Dota 2. Два на два на миду до сноса башни, трёх убийств или 15-й минуты. Проверьте бан-лист героев и предметов.">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:title" content="MID CLASH 2×2 — турнир по Dota 2">
+  <meta property="og:description" content="Только мид. Условия победы, правила и глобальный бан-лист.">
+  <meta property="og:image" content="https://miffetto.github.io/mid-clash/assets/jugg.webp">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="assets/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/jugg.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><filter id="brush" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.12  0 0 0 0 0.09  1.15 0 0 0 -0.07"/>
+    </filter></defs>
+  </svg>
+  <a class="skip" href="#victory">К регламенту</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#home" class="logo" aria-label="Mid Clash — на главную"><img src="mark.svg" alt="" width="36" height="36"><span>MID CLASH</span></a>
+      <nav id="menu" aria-label="Разделы турнира">
+        <a href="#home" aria-current="location">Главная</a>
+        <a href="#victory">Условия победы</a>
+        <a href="#rules">Правила</a>
+        <a href="#bans">Бан-лист</a>
+      </nav>
+      <div class="tools">
+        <button id="sound" aria-label="Фоновая музыка" aria-pressed="false" title="Включить музыку"><i></i><i></i><i></i><i></i><i></i></button>
+        <button id="share" aria-label="Поделиться ссылкой"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span>Поделиться</span></button>
+        <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home" aria-label="Турнир">
+      <div class="art" aria-hidden="true">
+        <img src="assets/jugg.webp" class="shown" alt="" fetchpriority="high">
+        <img src="assets/fiend.webp" alt="" fetchpriority="low">
+        <img src="assets/lina.webp" alt="" fetchpriority="low">
+      </div>
+      <div id="sparks" aria-hidden="true"></div>
+      <div class="wrap stage">
+        <div class="intro">
+          <div class="kicker"><i></i>Турнир по Dota 2</div>
+          <h1 aria-label="Mid Clash 2 на 2"><span>MID</span> <span>CLASH</span><img src="assets/duo.webp" alt="2 на 2"></h1>
+          <ul class="stats">
+            <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1m0-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/></svg>2 на 2</li>
+            <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M3 3l4 1 11 12-2 2L4 7 3 3zm11 15 4-4m-1 3 4 4M14.5 10 20 4l1-1-4 1-4.5 4.5M9 13l-3 3 2 2 3-3m-5-1 4 4m-3-1-4 4"/></svg>Только мид</li>
+            <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>15 минут</li>
+          </ul>
+          <div class="ctas">
+            <a class="btn red" href="#victory">Регламент турнира <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+            <a class="btn" href="#bans"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5 18.5 18.5"/></svg> Бан-лист</a>
+          </div>
+        </div>
+        <div class="base">
+          <a class="scroll" href="#victory"><i></i>Листайте вниз</a>
+          <div class="slider" role="group" aria-label="Сменить обложку">
+            <span id="character" aria-live="polite">Juggernaut</span>
+            <div class="counter"><b>01</b><i></i>03</div>
+            <button id="prev" aria-label="Предыдущая обложка"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+            <button id="next" aria-label="Следующая обложка"><svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap content" id="victory">
+      <div class="heading"><h2>Условия победы</h2><button id="print"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zm11-3h1"/></svg>Распечатать правила</button></div>
+      <div class="ways">
+        <article>
+          <img src="assets/tower.webp" alt="">
+          <h3>Башня Tier-1</h3>
+          <p>Побеждает команда, которая первой разрушит башню Tier-1 соперника на миду.</p>
+        </article>
+        <article>
+          <img src="assets/kills.webp" alt="">
+          <h3>3 убийства</h3>
+          <p>Сделайте три убийства раньше соперников. Фраги обоих игроков идут в общий счёт команды.</p>
+        </article>
+        <article>
+          <img src="assets/time.webp" alt="">
+          <h3>Лимит 15:00</h3>
+          <p>Если к 15:00 победителя нет, матч останавливается. Побеждает команда с большей суммарной ценностью (Net Worth) двух игроков по таблице статистики.</p>
+        </article>
+      </div>
+    </section>
+    <section class="wrap content" id="rules">
+      <h2>Правила матча</h2>
+      <div class="rules">
+        <div><h3>Запрещено</h3><ul>
+          <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg><div><strong>Фармить лес.</strong> </div></li>
+          <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg><div><strong>Уходить на боковые линии.</strong> Играйте только на миду.</div></li>
+          <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg><div><strong>Подбирать руны.</strong> </div></li>
+          <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg><div><strong>Останавливать крипов способностями или предметами.</strong> Блокировать пачку можно только телом героя.</div></li>
+        </ul></div>
+        <div><h3>Разрешено</h3><ul>
+          <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><div><strong>Зеркальные пики.</strong> Команды могут выбрать одинаковых героев.</div></li>
+          <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><div><strong>Передача предметов напарнику.</strong> Можно передавать Tango, Healing Salve, Clarity и Observer Ward.</div></li>
+          <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><div><strong>Техническая пауза</strong> при лагах или вылете. Лимит на команду — 5 минут суммарно за матч.</div></li>
+          <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><div><strong>Ломать варды.</strong> </div></li>
+        </ul></div>
+      </div>
+    </section>
+    <section class="wrap content" id="bans">
+      <div class="heading">
+        <h2>Бан-лист</h2>
+        <div class="search"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Поиск по бан-листу" placeholder="Найти героя или предмет" maxlength="80" autocomplete="off"></div>
+      </div>
+      <div class="ban-group"><h3>Запрещённые герои <sup>13</sup></h3>
+        <ul class="portraits">
+          <li data-alias="пугна пугня пугнарь"><img src="assets/pugna.webp" fetchpriority="low" alt="">Pugna</li>
+          <li data-alias="бруда брудмазер паучиха"><img src="assets/broodmother.webp" fetchpriority="low" alt="">Broodmother</li>
+          <li data-alias="лд лон друид медведь"><img src="assets/lone_druid.webp" fetchpriority="low" alt="">Lone Druid</li>
+          <li data-alias="лешрак леший"><img src="assets/leshrac.webp" fetchpriority="low" alt="">Leshrac</li>
+          <li data-alias="фурион фура нп фуриончик нейчурс профет фурик furion np"><img src="assets/furion.webp" fetchpriority="low" alt="">Nature’s Prophet</li>
+          <li data-alias="андаинг андайнг зомби андайинг"><img src="assets/undying.webp" fetchpriority="low" alt="">Undying</li>
+          <li data-alias="веник вено веномансер"><img src="assets/venomancer.webp" fetchpriority="low" alt="">Venomancer</li>
+          <li data-alias="вайпер"><img src="assets/viper.webp" fetchpriority="low" alt="">Viper</li>
+          <li data-alias="некрофос некролит некр necrolyte"><img src="assets/necrolyte.webp" fetchpriority="low" alt="">Necrophos</li>
+          <li data-alias="хускар"><img src="assets/huskar.webp" fetchpriority="low" alt="">Huskar</li>
+          <li data-alias="бэйн бейн"><img src="assets/bane.webp" fetchpriority="low" alt="">Bane</li>
+          <li data-alias="шаман шш раста шадоу шедоу шаман ss rhasta"><img src="assets/shadow_shaman.webp" fetchpriority="low" alt="">Shadow Shaman</li>
+          <li data-alias="бэтрайдер батрайдер бетрайдер батрик"><img src="assets/batrider.webp" fetchpriority="low" alt="">Batrider</li>
+        </ul>
+      </div>
+      <div class="ban-group"><h3>Запрещённые предметы <sup>7</sup></h3>
+        <ul class="items">
+          <li data-alias="мидас рука мидаса"><img src="assets/hand_of_midas.webp" fetchpriority="low" alt="">Hand of Midas</li>
+          <li data-alias="метеор хаммер метеорит мем хаммер"><img src="assets/meteor_hammer.webp" fetchpriority="low" alt="">Meteor Hammer</li>
+          <li data-alias="дагон"><img src="assets/dagon.webp" fetchpriority="low" alt="">Dagon</li>
+          <li data-alias="ботл боттл бутылка"><img src="assets/bottle.webp" fetchpriority="low" alt="">Bottle</li>
+          <li data-alias="капли капельки рейндропы дождевые капли"><img src="assets/infused_raindrop.webp" fetchpriority="low" alt="">Infused Raindrops</li>
+          <li data-alias="транквилы транквил ботинки"><img src="assets/tranquil_boots.webp" fetchpriority="low" alt="">Tranquil Boots</li>
+          <li data-alias="мека меканизм мекансм"><img src="assets/mekansm.webp" fetchpriority="low" alt="">Mekansm</li>
+        </ul>
+      </div>
+      <p class="result" role="status"></p>
+      <button id="reset" hidden>Сбросить поиск</button>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><a href="#home" class="logo" aria-label="Mid Clash — на главную"><img src="mark.svg" alt="" width="36" height="36"><span>MID CLASH</span></a><small>Турнир сообщества. Dota 2 и игровые иконки принадлежат Valve.</small><a class="top" href="#home">Наверх <svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
+  </footer>
+  <div class="notice" role="status"></div>
+</body>
+</html>
+
