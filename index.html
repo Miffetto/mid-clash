@@ -13,10 +13,10 @@
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/jugg.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
-  <script defer src="motion.js"></script>
-  <script defer src="audio.js"></script>
+  <link rel="stylesheet" href="style.css?v=32e5c4a79185">
+  <script defer src="app.js?v=96fcae8e9ebd"></script>
+  <script defer src="motion.js?v=9c3a53800242"></script>
+  <script defer src="audio.js?v=92ade1925121"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -35,16 +35,27 @@
         <a href="#bans">Бан-лист</a>
       </nav>
       <div class="tools">
-        <button id="sound" aria-label="First Blood" aria-expanded="false" aria-controls="music" title="Открыть First Blood"><i></i><i></i><i></i><i></i><i></i></button>
-        <section id="music" hidden aria-label="Музыкальный плеер">
-          <div class="music-head">
-            <strong>First Blood</strong>
-            <button type="button" id="fold" aria-label="Свернуть плеер" title="Свернуть плеер"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13h14"/></svg></button>
-            <button type="button" id="stop" aria-label="Остановить музыку и закрыть" title="Остановить музыку и закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
-          </div>
-          <div id="player"></div>
-          <a href="https://valvestudioorchestra.bandcamp.com/track/first-blood" target="_blank" rel="noopener noreferrer">Valve Studio Orchestra на Bandcamp ↗</a>
-        </section>
+        <details id="audio-panel">
+          <summary id="sound" aria-label="Музыка — First Blood" title="Музыка — First Blood">
+            <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="music-label">Музыка</span>
+          </summary>
+          <section id="music" aria-label="Музыкальный плеер">
+            <div class="music-head">
+              <strong>First Blood <small>1:20</small></strong>
+              <button type="button" id="fold" aria-label="Свернуть плеер" title="Свернуть плеер"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13h14"/></svg></button>
+              <button type="button" id="stop" aria-label="Остановить музыку и закрыть" title="Остановить музыку и закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+            </div>
+            <div id="player">
+              <iframe id="first" title="First Blood — Valve Studio Orchestra" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/track=3651986135/size=large/bgcol=333333/linkcol=ff706d/tracklist=false/artwork=small/transparent=true/"></iframe>
+            </div>
+            <p>Нажмите ▶ в плеере, чтобы включить трек.</p>
+            <div class="music-links">
+              <button type="button" id="retry">Перезагрузить</button>
+              <a href="https://valvestudioorchestra.bandcamp.com/track/first-blood" target="_blank" rel="noopener noreferrer">Открыть на Bandcamp ↗</a>
+            </div>
+          </section>
+        </details>
         <button id="share" aria-label="Поделиться ссылкой"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span>Поделиться</span></button>
         <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
       </div>
@@ -77,8 +88,8 @@
           <div class="slider" role="group" aria-label="Сменить обложку">
             <span id="character" aria-live="off">Juggernaut</span>
             <div class="counter"><b>01</b><i></i>03</div>
+            <button type="button" id="rotate" role="switch" aria-label="Автосмена обложек каждые 10 секунд" aria-checked="true">Авто<span aria-hidden="true"></span></button>
             <button id="prev" aria-label="Предыдущая обложка"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
-            <button id="rotate" aria-label="Приостановить смену обложек"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="M7 5l11 7-11 7Z"/></svg></button>
             <button id="next" aria-label="Следующая обложка"><svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
           </div>
         </div>
@@ -129,23 +140,23 @@
       <div class="ban-group"><h3>Запрещённые герои <sup>13</sup></h3>
         <ul class="portraits">
           <li data-alias="пугна пугня пугнарь"><img src="assets/pugna.webp" fetchpriority="low" alt="">Pugna</li>
-          <li data-alias="бруда брудмазер паучиха"><img src="assets/broodmother.webp" fetchpriority="low" alt="">Broodmother</li>
+          <li data-alias="бруда брудмазер брудматер паучиха"><img src="assets/broodmother.webp" fetchpriority="low" alt="">Broodmother</li>
           <li data-alias="лд лон друид медведь"><img src="assets/lone_druid.webp" fetchpriority="low" alt="">Lone Druid</li>
           <li data-alias="лешрак леший"><img src="assets/leshrac.webp" fetchpriority="low" alt="">Leshrac</li>
           <li data-alias="фурион фура нп фуриончик нейчурс профет фурик furion np"><img src="assets/furion.webp" fetchpriority="low" alt="">Nature’s Prophet</li>
-          <li data-alias="андаинг андайнг зомби андайинг"><img src="assets/undying.webp" fetchpriority="low" alt="">Undying</li>
+          <li data-alias="андаинг андайинг андайнг зомби андинг"><img src="assets/undying.webp" fetchpriority="low" alt="">Undying</li>
           <li data-alias="веник вено веномансер"><img src="assets/venomancer.webp" fetchpriority="low" alt="">Venomancer</li>
           <li data-alias="вайпер"><img src="assets/viper.webp" fetchpriority="low" alt="">Viper</li>
           <li data-alias="некрофос некролит некр necrolyte"><img src="assets/necrolyte.webp" fetchpriority="low" alt="">Necrophos</li>
           <li data-alias="хускар"><img src="assets/huskar.webp" fetchpriority="low" alt="">Huskar</li>
           <li data-alias="бэйн бейн"><img src="assets/bane.webp" fetchpriority="low" alt="">Bane</li>
-          <li data-alias="шаман шш раста шадоу шедоу шаман ss rhasta"><img src="assets/shadow_shaman.webp" fetchpriority="low" alt="">Shadow Shaman</li>
+          <li data-alias="шаман шш раста шадоу шаман шедоу шаман шэдоу шаман ss rhasta"><img src="assets/shadow_shaman.webp" fetchpriority="low" alt="">Shadow Shaman</li>
           <li data-alias="бэтрайдер батрайдер бетрайдер батрик"><img src="assets/batrider.webp" fetchpriority="low" alt="">Batrider</li>
         </ul>
       </div>
       <div class="ban-group"><h3>Запрещённые предметы <sup>7</sup></h3>
         <ul class="items">
-          <li data-alias="мидас рука мидаса"><img src="assets/hand_of_midas.webp" fetchpriority="low" alt="">Hand of Midas</li>
+          <li data-alias="мидас рука мидаса хенд оф мидас"><img src="assets/hand_of_midas.webp" fetchpriority="low" alt="">Hand of Midas</li>
           <li data-alias="метеор хаммер метеорит мем хаммер"><img src="assets/meteor_hammer.webp" fetchpriority="low" alt="">Meteor Hammer</li>
           <li data-alias="дагон"><img src="assets/dagon.webp" fetchpriority="low" alt="">Dagon</li>
           <li data-alias="ботл боттл бутылка"><img src="assets/bottle.webp" fetchpriority="low" alt="">Bottle</li>

@@ -1,35 +1,36 @@
 'use strict';
-// Load the official Bandcamp player on demand. Folding keeps the session alive.
-const sound = $('#sound');
-const music = $('#music');
-const player = $('#player');
-function showMusic(open) {
-  if (open && !player.firstChild) {
-    const frame = document.createElement('iframe');
-    frame.id = 'first';
-    frame.title = 'First Blood — Valve Studio Orchestra';
-    frame.src = 'https://bandcamp.com/EmbeddedPlayer/track=3651986135/size=large/bgcol=333333/linkcol=ff706d/tracklist=false/artwork=small/transparent=true/';
-    player.append(frame);
-    sound.classList.add('loaded');
+// Native <details> opens the player even when the app or its scripts fail.
+(() => {
+  const panel = document.getElementById('audio-panel');
+  const trigger = document.getElementById('sound');
+  const player = document.getElementById('player');
+  const track = document.getElementById('first').cloneNode(false);
+  function fold() {
+    panel.open = false;
+    trigger.focus({preventScroll:true});
   }
-  music.hidden = !open;
-  sound.setAttribute('aria-expanded', String(open));
-  sound.title = open ? 'Свернуть плеер' : 'Открыть First Blood';
-}
-sound.onclick = () => showMusic(music.hidden);
-$('#fold').onclick = () => {
-  showMusic(false);
-  sound.focus();
-};
-$('#stop').onclick = () => {
-  player.replaceChildren();
-  sound.classList.remove('loaded');
-  showMusic(false);
-  sound.focus();
-};
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !music.hidden) $('#fold').click();
-});
-document.addEventListener('click', event => {
-  if (!music.hidden && !music.contains(event.target) && !sound.contains(event.target)) showMusic(false);
-});
+  function load() {
+    if (!player.firstElementChild) player.append(track.cloneNode(false));
+  }
+  panel.addEventListener('toggle', () => {
+    if (panel.open) load();
+  });
+  document.getElementById('fold').addEventListener('click', fold);
+  document.getElementById('stop').addEventListener('click', () => {
+    player.replaceChildren();
+    fold();
+  });
+  document.getElementById('retry').addEventListener('click', () => {
+    player.replaceChildren();
+    load();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && panel.open) fold();
+  });
+  document.addEventListener('click', event => {
+    if (!panel.contains(event.target)) panel.open = false;
+  });
+  document.addEventListener('focusin', event => {
+    if (!panel.contains(event.target)) panel.open = false;
+  });
+})();

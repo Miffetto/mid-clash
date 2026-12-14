@@ -10,7 +10,11 @@ function menu(open) {
   header.classList.toggle('open', open);
   burger.setAttribute('aria-expanded', String(open));
 }
-burger.onclick = () => menu(!header.classList.contains('open'));
+burger.onclick = event => {
+  menu(!header.classList.contains('open'));
+  if (!event.detail && header.classList.contains('open')) links[0].focus();
+};
+matchMedia('(max-width:940px)').addEventListener('change', () => menu(false));
 document.addEventListener('click', event => {
   if (!burger.contains(event.target)) menu(false);
 });
@@ -21,11 +25,15 @@ document.addEventListener('keydown', event => {
   }
 });
 header.addEventListener('focusout', event => {
-  if (!header.contains(event.relatedTarget)) menu(false);
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) menu(false);
 });
 function trackSection() {
   header.classList.toggle('solid', scrollY > 24);
-  let current = sections.findLastIndex(section => section.getBoundingClientRect().top <= header.offsetHeight + 60);
+  let current = 0;
+  const limit = header.offsetHeight + 60;
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= limit) current = index;
+  });
   if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) current = links.length - 1;
   links.forEach((link, index) => {
     if (index === current) link.setAttribute('aria-current', 'location');
@@ -50,8 +58,7 @@ function scheduleCover() {
   const enabled = rotating && visible && !document.hidden;
   home.classList.toggle('still', !enabled);
   rotation.title = rotating ? 'Приостановить смену обложек' : 'Включить смену обложек';
-  rotation.setAttribute('aria-label', rotation.title);
-  rotation.classList.toggle('paused', !rotating);
+  rotation.setAttribute('aria-checked', String(rotating));
   $('#character').setAttribute('aria-live', rotating ? 'off' : 'polite');
   if (enabled) rotationTimer = setTimeout(() => change(1), 10000);
 }
@@ -104,23 +111,28 @@ const groups = all('.ban-group');
 const normalize = term => term.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
 function filter() {
   const q = normalize(input.value);
+  const words = input.value.toLowerCase().replace(/ё/g, 'е').trim().split(/\s+/);
+  const invalid = !!input.value.trim() && !q;
   let found = 0;
   groups.forEach(group => {
     let count = 0;
     for (const item of group.querySelectorAll('li')) {
-      item.hidden = !normalize(item.textContent).includes(q) && !normalize(item.dataset.alias).includes(q);
+      const name = normalize(item.textContent);
+      const alias = item.dataset.alias.toLowerCase().replace(/ё/g, 'е');
+      item.hidden = invalid || !(name.includes(q) || words.every(word => alias.includes(word)));
       if (!item.hidden) count++;
     }
     group.hidden = !count;
     group.querySelector('sup').textContent = count;
     found += count;
   });
-  $('.result').textContent = !q ? '' : found ? 'Совпадений в бан-листе — ' + found :
+  $('.result').textContent = !q && !invalid ? '' : found ? 'Совпадений в бан-листе — ' + found :
     'Совпадений нет. Проверьте написание или введите название на английском.';
   $('#reset').hidden = !input.value;
   trackSection();
 }
 input.addEventListener('input', filter);
+addEventListener('pageshow', filter);
 $('#reset').onclick = () => {
   input.value = '';
   filter();
@@ -129,12 +141,15 @@ $('#reset').onclick = () => {
 $('#print').onclick = () => window.print();
 let savedQuery;
 addEventListener('beforeprint', () => {
+  if (savedQuery !== undefined) return;
   savedQuery = input.value;
   input.value = '';
   filter();
 });
 addEventListener('afterprint', () => {
-  input.value = savedQuery || '';
+  if (savedQuery === undefined) return;
+  input.value = savedQuery;
+  savedQuery = undefined;
   filter();
 });
 
