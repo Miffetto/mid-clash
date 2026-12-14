@@ -33,7 +33,7 @@ MIDBLITZ — турнир сообщества. Первый сезон назн
 
 ### Бан-лист
 
-**13 героев** — Pugna, Broodmother, Lone Druid, Leshrac, Nature’s Prophet, Undying, Venomancer, Viper, Necrophos, Huskar, Bane, Shadow Shaman, Batrider.
+**17 героев** — Pugna, Broodmother, Lone Druid, Leshrac, Nature’s Prophet, Undying, Venomancer, Viper, Necrophos, Huskar, Bane, Shadow Shaman, Batrider, Keeper of the Light, Bex & Bogg, Dazzle, Death Prophet.
 
 **7 предметов** — Hand of Midas, Meteor Hammer, Dagon, Bottle, Infused Raindrops, Tranquil Boots, Mekansm.
 
@@ -71,7 +71,7 @@ MIDBLITZ — турнир сообщества. Первый сезон назн
 - [ ] При счёте 0:2 команда сносит вражескую центральную T1 и сразу выигрывает.
 - [ ] При счёте 2:0 в 15:00 побеждает более богатая пара, даже если у неё ноль убийств.
 - [ ] Пауза одной команды не расходует запас другой и не приближает игровые часы к 15:00.
-- [ ] Обе стороны могут выбрать одного и того же разрешённого героя. Все 13 героев и 7 предметов из списка недоступны.
+- [ ] Обе стороны могут выбрать одного и того же разрешённого героя. Все 17 героев и 7 предметов из списка недоступны.
 - [ ] Передача четырёх разрешённых предметов, уничтожение вардов и блок крипов телом работают.
 - [ ] После финиша запоздавшее событие не меняет победителя. При спорном исходе видны данные для решения судьи.
 
@@ -79,4 +79,4 @@ MIDBLITZ — турнир сообщества. Первый сезон назн
 
 > Делаем отдельную кастомку Dota 2 для MIDBLITZ S1. Прочитай этот файл. Сначала проверь доступность Dota 2 Workshop Tools на этом ПК и предложи минимальный прототип матча 2×2 на миду. Отделяй утверждённые правила от предложений. Спорные исходы согласуй со мной. Сайт S1 и платформу S2 оставь без изменений.
 
-Исходники регламента на дату подготовки — [index.html](https://github.com/Miffetto/mid-clash/blob/18f311e/index.html), [roster.js](https://github.com/Miffetto/mid-clash/blob/18f311e/roster.js) и [terms.html](https://github.com/Miffetto/mid-clash/blob/18f311e/terms.html).
+Исходники регламента в ветке main — [index.html](https://github.com/Miffetto/mid-clash/blob/main/index.html), [roster.js](https://github.com/Miffetto/mid-clash/blob/main/roster.js) и [terms.html](https://github.com/Miffetto/mid-clash/blob/main/terms.html).
