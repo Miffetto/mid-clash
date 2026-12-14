@@ -106,6 +106,39 @@ new IntersectionObserver(([entry]) => {
   scheduleCover();
 }).observe(home);
 
+const limit = Number($('#mmr').dataset.limit);
+const ratings = all('.mmr-fields input');
+const ratingResult = $('#mmr-sum');
+const formatRating = value => value.toLocaleString('ru-RU');
+function checkRatings() {
+  const pair = ratings.map(field => {
+    const raw = field.value.trim();
+    const amount = Number(raw.replace(/\s/g, ''));
+    const valid = !raw || (/^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$/.test(raw) &&
+      Number.isSafeInteger(amount) && amount <= Number.MAX_SAFE_INTEGER / 2);
+    field.setAttribute('aria-invalid', String(!valid));
+    return !valid ? NaN : raw ? amount : null;
+  });
+  let state = '';
+  let message = pair.every(value => value === null) ? 'Например, 6 000 + 4 000 = 10 000 MMR. Пара проходит.' : 'Введите MMR обоих игроков, чтобы проверить пару.';
+  if (pair.some(Number.isNaN)) {
+    state = 'over';
+    message = 'Введите MMR целым числом от нуля.';
+  } else if (!pair.includes(null)) {
+    const sum = pair[0] + pair[1];
+    state = sum <= limit ? 'ok' : 'over';
+    const verdict = sum <= limit ? 'пара проходит по рейтингу' :
+      'лимит превышен на ' + formatRating(sum - limit) + ' MMR';
+    message = formatRating(sum) + ' MMR — ' + verdict + '.';
+  }
+  ratingResult.dataset.state = state;
+  ratingResult.textContent = message;
+}
+$('.mmr-check').hidden = false;
+ratings.forEach(field => field.addEventListener('input', checkRatings));
+addEventListener('pageshow', checkRatings);
+checkRatings();
+
 const input = $('.search input');
 const groups = all('.ban-group');
 const normalize = term => term.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
