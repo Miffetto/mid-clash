@@ -68,7 +68,14 @@ nav a[aria-current]:after{transform:scaleX(1)}
 .stage{position:relative;min-height:clamp(690px,100svh,1120px);display:flex;align-items:center;padding:calc(var(--bar) + 60px) 0 114px}
 .scene{position:absolute;right:-4.3%;width:57%;max-width:895px;top:52.8%;transform:translateY(-50%);pointer-events:none;z-index:-1}
 .jewel{position:relative;width:min(100%,max(75svh,44vw));margin:auto;aspect-ratio:972/941;isolation:isolate}
-.optics,.glints{display:block;width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.optics,.floating,.glints,.cutout,.crystal{display:block;width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.floating{transform:translateY(-5.4%) scale(.965);transform-origin:53.5% 44.6%}
+.cutout,.glints{transform-origin:53.5% 44.6%}
+.crystal{visibility:hidden}
+.volumetric .crystal{visibility:visible}
+.volumetric .cutout{display:none}
+.optics{transform-origin:53% 91%;filter:blur(2.6px);opacity:.82}
+.jewel:before{content:"";position:absolute;inset:82% 7% 3% 11%;background:radial-gradient(ellipse,#4c09122b,transparent 71%);pointer-events:none}
 .luster{mix-blend-mode:screen}
 .sun{opacity:0}
 .sweep{opacity:0}
@@ -352,7 +359,7 @@ footer small{color:var(--muted);font-size:13px;text-align:center}
  .live .intro .ctas{animation-delay:.25s}
  .live .base{animation:rise .73s .36s var(--ease) both}
  .live .bar{animation:rise .62s var(--ease) both}
- .live .optics{animation:arrive 1.15s var(--ease) both}
+ .live .jewel{animation:arrive 1.15s var(--ease) both}
  .live .scroll i:after{animation:scrollhint 2.45s ease-in-out infinite}
  .live .beam{animation:sunbeam 10s ease-in-out infinite alternate}
  .live .sweep{animation:refract 9s cubic-bezier(.36,.14,.53,.9) -1s infinite}
@@ -380,7 +387,12 @@ html.quiet{scroll-behavior:auto}
 .quiet *,.quiet *:before,.quiet *:after{animation:none!important;transition:none!important}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 @keyframes signature{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(10px)}to{opacity:1;clip-path:inset(0);transform:none}}
-@keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+@keyframes arrive{from{opacity:0}}
+@media(min-width:741px){
+ .scene{top:54.4%}
+ .jewel{width:min(100%,max(500px,min(76svh,875px)))}
+}
+@media(max-width:740px){.scene{margin-top:7px;margin-bottom:3px}}
 @keyframes scrollhint{0%,100%{opacity:.3}45%{opacity:1;transform:translateY(4px)}}
 @keyframes sunbeam{from{opacity:.3;transform:rotate(-30deg)}to{opacity:1;transform:rotate(-36deg)}}
 @keyframes refract{0%{opacity:0;transform:translateX(-580px) skewX(25deg)}10%{opacity:.32}27%{opacity:.23}47%,100%{opacity:0;transform:translateX(1200px) skewX(25deg)}}

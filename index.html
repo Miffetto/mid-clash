@@ -14,10 +14,11 @@
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ruby.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=a33455076333">
+  <link rel="stylesheet" href="style.css?v=cc4fc2d15015">
   <link rel="stylesheet" href="heroes.css?v=51cba33e7a1a">
   <script defer src="app.js?v=a0072c140f68"></script>
-  <script defer src="motion.js?v=1419616896a6"></script>
+  <script defer src="ruby.js?v=f0c7169c0e8d"></script>
+  <script defer src="motion.js?v=939defd7265c"></script>
   <script defer src="audio.js?v=11d4c37df3c2"></script>
   <script defer src="roster.js?v=a19c3ea11b2f"></script>
   <script defer src="heroes.js?v=784f73643fb6"></script>
@@ -72,7 +73,7 @@
           <stop offset="1" stop-color="white" stop-opacity="0"/>
         </linearGradient>
         <mask id="floor-x"><rect width="972" height="941" fill="url(#distance)"/></mask>
-        <mask id="floor-y"><rect y="774" width="972" height="167" fill="url(#depth)"/></mask>
+        <mask id="floor-y"><rect y="805" width="972" height="136" fill="url(#depth)"/></mask>
         <linearGradient id="spectrum">
           <stop stop-color="#ff7628" stop-opacity="0"/>
           <stop offset=".35" stop-color="#ff7948" stop-opacity=".08"/>
@@ -84,7 +85,10 @@
         </linearGradient>
         <radialGradient id="light"><stop stop-color="white"/><stop offset=".25" stop-color="#ffccb3" stop-opacity=".42"/><stop offset="1" stop-color="#ff652e" stop-opacity="0"/></radialGradient>
       </defs>
-      <g mask="url(#floor-x)"><use href="#ruby" mask="url(#floor-y)"/></g>
+      <g class="floor" mask="url(#floor-x)"><use href="#ruby" mask="url(#floor-y)"/></g>
+    </svg>
+    <div class="floating">
+    <svg viewBox="0 0 972 941" class="cutout" xmlns="http://www.w3.org/2000/svg">
       <g clip-path="url(#cut)">
         <use href="#ruby"/>
         <g class="luster">
@@ -96,7 +100,9 @@
         </g>
       </g>
     </svg>
+    <canvas class="crystal"></canvas>
     <div class="glints"><i></i><i></i><i></i><i></i></div>
+    </div>
     <div class="caustic"></div>
   </div>
 </div>

@@ -29,53 +29,122 @@
     running.clear();
   }
 
-  // Draw only while the pointer is moving or the document is scrolling.
-  const aim = {x:700,y:310,amount:0};
+  const floating = jewel.querySelector('.floating');
+  const canvas = jewel.querySelector('.crystal');
+  const ground = jewel.querySelector('.optics');
+  const cutout = jewel.querySelector('.cutout');
+  const glints = jewel.querySelector('.glints');
+  const caustic = jewel.querySelector('.caustic');
+  const bitmap = new Image();
+  const aim = {x:0,y:0,amount:0};
   const light = {...aim};
-  function paint() {
+  let renderer = null, loading = false, size = 0, perspective = 0, last = 0, phase = 0;
+  let travel = 0, scrolled = true, active = false;
+  function showModel() {
+    try {
+      renderer = makeRuby(canvas, bitmap);
+    } catch (error) {
+      // The SVG stays in place if textures or shaders are unavailable.
+      console.warn('MIDBLITZ: SVG fallback', error.message);
+    }
+    schedule();
+  }
+  function loadModel() {
+    if (loading || location.protocol === 'file:' || typeof makeRuby !== 'function') return;
+    loading = true;
+    bitmap.onload = showModel;
+    bitmap.src = document.querySelector('#ruby').getAttribute('href');
+  }
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();
+    renderer = null;
+    floating.classList.remove('volumetric');
+  });
+  canvas.addEventListener('webglcontextrestored',showModel);
+
+  function measure() {
+    const dpr = Math.min(2, Math.max(1.25,window.devicePixelRatio || 1));
+    size = Math.max(1,Math.min(1440,Math.round(jewel.clientWidth*dpr)));
+    perspective = Math.max(1,jewel.clientWidth*2100/972);
+    scrolled = true;
+    schedule();
+  }
+  function paint(now) {
     frame = 0;
-    const progress = Math.max(0, Math.min(1, scrollY / Math.max(1,page.scrollHeight - innerHeight)));
-    meter.style.transform = 'scaleX(' + progress + ')';
-    if (!inView || !enabled() || document.hidden) return;
-    const travel = Math.min(1,Math.max(0,scrollY / home.offsetHeight));
-    for (const key of ['x','y','amount']) light[key] += (aim[key]-light[key]) * .125;
-    sun.setAttribute('cx',light.x.toFixed(1));
-    sun.setAttribute('cy',light.y.toFixed(1));
-    sun.style.opacity = light.amount.toFixed(3);
-    const shift = (light.x-486)*.025*light.amount;
-    jewel.style.transform = 'translate3d(0,' + (travel * 40).toFixed(2) + 'px,0)';
-    beam.style.translate = shift.toFixed(2) + 'px ' + (travel * 55).toFixed(2) + 'px';
-    if (Math.abs(aim.amount-light.amount)>.002 || Math.abs(aim.x-light.x)>.4 || Math.abs(aim.y-light.y)>.4) schedule();
+    if (scrolled) {
+      scrolled = false;
+      const progress = Math.max(0, Math.min(1, scrollY / Math.max(1,page.scrollHeight - innerHeight)));
+      meter.style.transform = 'scaleX(' + progress + ')';
+      travel = Math.min(1,Math.max(0,scrollY / home.offsetHeight));
+    }
+    if (!active || !inView || document.hidden) { last=0; return; }
+    loadModel();
+    const dt = last ? Math.min((now-last)/1000,.065) : 0;
+    last = now;
+    phase += dt;
+    // Damped motion uses elapsed time, so 60 Hz and 120 Hz have the same rhythm.
+    const follow = 1-Math.exp(-dt*5.4);
+    light.x += (aim.x-light.x)*follow;
+    light.y += (aim.y-light.y)*follow;
+    light.amount += (aim.amount-light.amount)*follow;
+    const wave = Math.sin(phase*1.04);
+    const lift = 52 + 16*wave + 2.8*Math.sin(phase*2.08+.5);
+    const yaw = light.x*.099 + .019*Math.sin(.82*phase);
+    const pitch = light.y*.066 + .014*Math.cos(.92*phase);
+    const roll = .009*Math.sin(.71*phase) + light.x*.009;
+    const drift = 3.9*Math.sin(phase*.83);
+    floating.style.transform = 'translate3d('+drift/9.72+'%,'+(-lift+travel*29)/9.41+'%,0) scale(.965)';
+    // Keep the caustic on the ground, broadening as the stone rises.
+    ground.style.transform = 'translateX('+(-yaw*17)+'%) scale('+(1+.037*wave)+','+(1+.10*wave)+')';
+    ground.style.opacity = (.78-.11*wave).toFixed(3);
+    caustic.style.translate = (-yaw*31)+'% '+(pitch*40)+'%';
+    beam.style.translate = (yaw*45)+'% '+(travel*55-pitch*68)+'px';
+    const tilt = 'perspective('+perspective+'px) rotateZ('+roll+'rad) rotateY('+yaw+'rad) rotateX('+(-pitch)+'rad)';
+    glints.style.transform = tilt;
+    if (renderer) {
+      renderer(size,yaw,pitch,roll,phase);
+      if (!floating.classList.contains('volumetric')) floating.classList.add('volumetric');
+    } else {
+      cutout.style.transform = tilt;
+      sun.setAttribute('cx',520+light.x*335);
+      sun.setAttribute('cy',420+light.y*330);
+      sun.style.opacity = light.amount.toFixed(3);
+    }
+    schedule();
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
   function target(event) {
-    if (!enabled() || !inView || (!fine.matches && event.type==='pointermove')) return;
+    if (!active || !inView || (event.type==='pointermove' && !fine.matches && !event.buttons)) return;
     const rect = jewel.getBoundingClientRect();
-    aim.x = Math.min(928,Math.max(130,(event.clientX - rect.x)/rect.width*972));
-    aim.y = Math.min(830,Math.max(70,(event.clientY - rect.y)/rect.height*941));
+    const clamp = value => Math.min(1,Math.max(-1,value));
+    aim.x = clamp(((event.clientX - rect.x)/rect.width-.535)*2.25);
+    aim.y = clamp(((event.clientY - rect.y)/rect.height-.39)*2.15);
     aim.amount = event.clientX < rect.left ? .14 : .38;
-    schedule();
   }
-  function dim() { aim.amount=0; schedule(); }
+  function dim() { aim.x=aim.y=aim.amount=0; }
   home.addEventListener('pointermove', target,{passive:true});
   home.addEventListener('pointerdown',target,{passive:true});
   home.addEventListener('pointerleave',dim);
   home.addEventListener('pointercancel',dim);
   home.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse') dim(); });
-  addEventListener('resize',schedule);
-  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('blur',dim);
+  addEventListener('resize',measure);
+  addEventListener('scroll',()=>{scrolled=true; schedule();},{passive:true});
   function visibility() {
+    if (!inView || document.hidden) { dim(); last=0; }
     home.classList.toggle('offstage',!inView || document.hidden);
     schedule();
   }
   document.addEventListener('visibilitychange',visibility);
-  new ResizeObserver(schedule).observe(document.body);
+  new ResizeObserver(measure).observe(document.body);
   new IntersectionObserver(([entry])=>{
     inView=entry.isIntersecting;
     visibility();
   }).observe(home);
+  measure();
 
   function sync() {
+    active = enabled();
     control.hidden = reduce.matches;
     control.setAttribute('aria-pressed',String(stopped));
     control.title = control.ariaLabel = stopped ? 'Включить анимацию' : 'Остановить анимацию';
@@ -83,9 +152,8 @@
     page.classList.toggle('quiet', !enabled());
     if (!enabled()) {
       cancel();
-      aim.amount=light.amount=0;
-      sun.style.opacity='0';
-      jewel.style.transform=beam.style.translate='';
+      dim();
+      last = 0;
     }
     schedule();
   }
