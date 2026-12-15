@@ -2,7 +2,7 @@
 
 [Сайт](https://miffetto.github.io/mid-clash/) · [Участие](https://miffetto.github.io/mid-clash/#join) · [Рейтинг пары](https://miffetto.github.io/mid-clash/#mmr) · [Условия победы](https://miffetto.github.io/mid-clash/#victory) · [Бан-лист](https://miffetto.github.io/mid-clash/#bans)
 
-Турнир сообщества Dota 2 на центральной линии. 19 декабря, 17:00 МСК. Для регистрации напишите [@MaribuUs](https://t.me/MaribuUs). Подпишитесь на [канал с сеткой](https://t.me/luckyleaguesports) и [второй канал](https://t.me/da_loch). В день турнира приходите на перекличку в чат [Lakich_GG](https://www.twitch.tv/lakich_gg).
+Турнир сообщества Dota 2 на центральной линии. 19 декабря, 17:00 МСК. Для регистрации напишите [@MaribuUs](https://t.me/MaribuUs). Подпишитесь на [канал с сеткой](https://t.me/iskrasports) и [второй канал](https://t.me/da_loch). В день турнира приходите на перекличку в чат [Lakich_GG](https://www.twitch.tv/lakich_gg).
 
 Сайт статический. Для локального просмотра откройте `index.html`. GitHub Pages публикует корень ветки `main`.
 
