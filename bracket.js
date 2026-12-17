@@ -70,7 +70,7 @@
         if (get('switch').getBoundingClientRect().top <= document.querySelector('header').offsetHeight + 2)
           get('switch').scrollIntoView({block:'start'});
       });
-      tab.setAttribute('aria-label',name);
+      tab.setAttribute('aria-label',name.startsWith(tabs[i]) ? name : tabs[i] + ' · ' + name);
       tab.setAttribute('aria-controls',col.id);
       selectors.push(tab);
       get('switch').append(tab);
@@ -122,7 +122,7 @@
     if (!id) {
       const source = sources(n)[index];
       const hint = button('br-empty','Победитель №' + source,() => jump(source));
-      hint.setAttribute('aria-label','Перейти к матчу №' + source);
+      hint.setAttribute('aria-label',hint.textContent + '. Перейти к матчу №' + source);
       hint.prepend(icon('M4 12h16'));
       return hint;
     }
@@ -131,14 +131,13 @@
     const canPick = session && pair.every(Boolean);
     const team = button('br-team','',() => canPick ? result(n,id) : details(id));
     const status = winner === id ? 'Победитель' : winner ? 'Поражение' : 'Матч №' + n;
-    team.setAttribute('aria-label',name + ', ' + rating(id) + ' MMR. ' + status + '. ' +
-      (canPick ? 'Управлять результатом' : 'Путь команды'));
+    const action = canPick ? 'Управлять результатом' : 'Путь команды';
     const label = el('span','br-name',name);
     if (winner === id) {
       row.classList.add('br-won');
       label.append(icon('m5 12 4 4 10-10'));
     } else if (winner) row.classList.add('br-lost');
-    team.append(label,el('span','br-mmr',rating(id)));
+    team.append(label,el('span','br-mmr',rating(id)),el('span','br-sr',' MMR. ' + status + '. ' + action));
     row.append(team);
     if (session) {
       const chat = button('br-chat','',() => contacts(id));
