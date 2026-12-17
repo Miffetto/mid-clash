@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="style.css?v=8c8f380c185f">
   <link rel="stylesheet" href="heroes.css?v=b4e173823317">
   <link rel="stylesheet" href="night.css?v=00bdc9c6e1e4">
+  <link rel="stylesheet" href="bracket.css?v=7c4114287b7a">
   <script defer src="app.js?v=161a41aee25c"></script>
   <script defer src="ruby.js?v=f0c7169c0e8d"></script>
   <script defer src="cosmos.js?v=ff0f92e73509"></script>
@@ -26,6 +27,8 @@
   <script defer src="audio.js?v=3d17bf123a98"></script>
   <script defer src="roster.js?v=8b8762985fcc"></script>
   <script defer src="heroes.js?v=784f73643fb6"></script>
+  <script defer src="bracket-config.js?v=f84898800b48"></script>
+  <script defer src="bracket.js?v=bc8685122fd6"></script>
 </head>
 <body>
   <a class="skip" href="#join">К регламенту</a>
@@ -38,6 +41,7 @@
         <a href="#victory">Условия победы</a>
         <a href="#rules">Правила</a>
         <a href="#bans">Бан-лист</a>
+        <a href="#bracket">Сетка</a>
       </nav>
       <div class="tools">
         <button type="button" id="theme-toggle" aria-label="Тёмная тема" aria-pressed="false"></button>
@@ -258,6 +262,30 @@
       <p class="result" role="status"></p>
       <button id="reset" hidden>Сбросить поиск</button>
     </section>
+    <section class="wrap content" id="bracket" aria-labelledby="bracket-title">
+      <div class="br-head">
+        <div>
+          <h2 id="bracket-title">Турнирная сетка</h2>
+          <p>16 команд <i aria-hidden="true">/</i> Одно поражение — вылет</p>
+        </div>
+        <div class="br-progress">
+          <div><span id="br-status">Первый раунд</span><strong id="br-count" aria-live="polite">0 из 15 матчей</strong></div>
+          <div id="br-track" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div id="br-mode" hidden>
+        <span>Режим организатора</span>
+        <span>Нажмите на команду, чтобы отметить победу. Повторное нажатие позволит её отменить.</span>
+        <button type="button" class="br-logout">Выйти</button>
+      </div>
+      <div id="br-switch" role="group" aria-label="Раунд турнира"></div>
+      <div id="br-tree"></div>
+      <noscript>Чтобы увидеть пары команд, включите JavaScript в браузере.</noscript>
+      <div class="br-bottom">
+        <span>У каждой команды указан суммарный MMR</span>
+        <button type="button" id="br-copy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-2 2-2a4.25 4.25 0 1 1 6 6l-2 2m-4 4-2 2a4.25 4.25 0 0 1-6-6l2-2"/></svg>Ссылка на сетку</button>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap">
@@ -273,6 +301,25 @@
       <a class="top" href="#home">Наверх <svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
     </div>
   </footer>
+  <div class="wrap" id="br-access">
+    <form id="br-login" autocomplete="off">
+      <label for="br-code"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>Организатор</label>
+      <div class="br-field">
+        <input id="br-code" type="password" aria-label="Код организатора" placeholder="Код" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" required disabled>
+        <button aria-label="Войти" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </form>
+    <button class="br-logout" type="button" hidden>Выйти из режима организатора</button>
+    <span id="br-feedback" role="status">Вход пока недоступен</span>
+  </div>
+  <dialog id="br-dialog" aria-labelledby="br-d-title">
+    <div class="br-d-top"><span id="br-d-tag"></span>
+      <button id="br-close" type="button" aria-label="Закрыть" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <h3 id="br-d-title"></h3>
+    <div id="br-body"></div>
+    <div id="br-response" role="status"></div>
+  </dialog>
   <div class="notice" role="status"></div>
   <dialog id="hero-dialog" aria-labelledby="hero-name">
     <div class="hero-bar">
