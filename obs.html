@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>MIDBLITZ S1 — Сетка для трансляции</title>
+  <link rel="icon" href="mark.svg?v=46e47cec2715">
+  <link rel="stylesheet" href="obs.css?v=4dbfe9f0d9b3">
+  <script defer src="bracket-config.js?v=a1ddfd9e7db1"></script>
+  <script defer src="draw.js?v=334ff79b9ae7"></script>
+  <script defer src="ruby.js?v=f0c7169c0e8d"></script>
+  <script defer src="obs.js?v=f26c6cc39d03"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">ISKRA<svg viewBox="0 0 386 430" aria-hidden="true"><path fill-rule="evenodd" d="M0 260L147 182 116 176 194 66 194 151 385 0 246 201 356 222 218 268 106 429 158 245Z M189 158Q181 204 138 210Q181 215 189 263Q196 220 240 210Q195 202 189 158Z"/></svg></div>
+      <h1>MIDBLITZ S1</h1><span class="title">Турнирная сетка</span>
+      <div class="progress"><div id="status">Подключение</div><strong id="score"></strong></div>
+    </header>
+    <div id="stages"></div>
+    <div id="grid"><svg id="wires" viewBox="0 0 1752 832" aria-hidden="true"></svg></div>
+    <div id="stone" aria-hidden="true">
+      <svg viewBox="0 0 972 941"><defs>
+        <image id="ruby" href="assets/ruby.webp" width="972" height="941"/>
+        <clipPath id="cut">
+          <path clip-rule="evenodd" d="M142 103 161 75 202 99 274 183 328 262 361 322 490 449 696 651 832 784 578 806 499 780 171 798 151 780 132.7 621 161 549 148 410 143 242Z M302 479 255 669 450 623Z M184 55 311 34 526 56 594 42 872 67 884 76 897 102 908 313 885 369 902 621 905 750 880 776 862 784 844 779 798 708 572 438 203 86Z M540 193 711 365 773 165Z"/>
+        </clipPath></defs><use href="#ruby" clip-path="url(#cut)"/></svg>
+      <canvas hidden></canvas>
+    </div>
+    <div id="champ" hidden>Чемпион MIDBLITZ S1<strong></strong></div>
+  </main>
+</body>
+</html>

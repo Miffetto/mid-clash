@@ -10,7 +10,7 @@ function versionAsset(_, attr, name) {
   const id = createHash('sha256').update(data).digest('hex').slice(0, 12);
   return attr + '="' + name + '?v=' + id + '"';
 }
-for (const page of ['index.html', 'bracket.html', 'terms.html', 'privacy.html']) {
+for (const page of ['index.html', 'bracket.html', 'obs.html', 'terms.html', 'privacy.html']) {
   const html = readFileSync(page, 'utf8');
   const updated = html.replace(/\bMIDBLITZ S\d+\b/g, label).replace(asset, versionAsset);
   if (html !== updated) writeFileSync(page, updated);
