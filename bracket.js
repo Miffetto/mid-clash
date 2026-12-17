@@ -314,6 +314,7 @@
     clearTimeout(expiryTimer);
     if (dialog.open) dialog.close();
     body.replaceChildren();
+    get('response').replaceChildren();
     code.value = '';
     get('feedback').textContent = message;
     render(true);
@@ -322,7 +323,7 @@
   for (const exit of document.querySelectorAll('.br-logout')) exit.onclick = () => leave('Вы вышли');
   login.onsubmit = async e => {
     e.preventDefault();
-    if (!enabled || code.disabled || !/^[0-9]{6}$/.test(code.value)) return;
+    if (!enabled || code.disabled || !/^[0-9]{5,6}$/.test(code.value)) return;
     setLogin(false,'Проверяем код…');
     try {
       const response = call('login',{p_code:code.value});
@@ -344,9 +345,9 @@
     code.disabled = login.querySelector('button').disabled = !active;
   }
   get('copy').onclick = async () => {
-    const url = new URL('#bracket',location.href);
+    const url = new URL('bracket.html',location.href);
     url.search = '';
-    const target = location.protocol === 'file:' || local ? 'https://miffetto.github.io/mid-clash/#bracket' : url.href;
+    const target = location.protocol === 'file:' || local ? 'https://miffetto.github.io/mid-clash/bracket.html' : url.href;
     try {
       await navigator.clipboard.writeText(target);
       notify('Ссылка на сетку скопирована');

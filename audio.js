@@ -76,7 +76,7 @@
     save();
   };
   for (const event of ['play','playing','pause','error']) track.addEventListener(event,update);
-  for (const event of ['playing','pause','ended','error']) speech.addEventListener(event,()=>{
+  for (const event of ['playing','pause','ended','error']) speech?.addEventListener(event,()=>{
     duck = !speech.paused && !speech.ended && !speech.error;
     volume(true);
   });

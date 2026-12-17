@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Турнирная сетка — MIDBLITZ S1</title>
+  <meta name="description" content="MIDBLITZ S1 по Dota 2. Два на два на миду, до 10 000 MMR на команду. 19 декабря в 17:00 МСК на Twitch-канале Lakich_GG.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ebe1d6">
+  <script src="theme.js?v=275aeae09b0e"></script>
+  <meta property="og:title" content="Турнирная сетка — MIDBLITZ S1">
+  <meta property="og:description" content="Только мид. До 10 000 MMR на команду. 19 декабря в 17:00 МСК на Twitch-канале Lakich_GG.">
+  <meta property="og:image" content="https://miffetto.github.io/mid-clash/assets/midblitz.jpg">
+  <meta property="og:image:alt" content="MIDBLITZ — 19 декабря в 17:00 МСК, Twitch Lakich_GG">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="mark.svg?v=46e47cec2715">
+  <link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=86cca66875f9">
+  <link rel="stylesheet" href="night.css?v=00bdc9c6e1e4">
+  <link rel="stylesheet" href="bracket.css?v=a393e623606f">
+  <script defer src="app.js?v=f18ebd86c890"></script>
+  <script defer src="audio.js?v=82322a6186a3"></script>
+  <script defer src="bracket-config.js?v=a1ddfd9e7db1"></script>
+  <script defer src="bracket.js?v=157e36b37d18"></script>
+</head>
+<body>
+  <a class="skip" href="#bracket">К сетке</a>
+  <header>
+    <div class="wrap bar">
+      <a href="index.html#home" class="logo" aria-label="MIDBLITZ S1 — на главную"><img src="mark.svg?v=46e47cec2715" alt="" width="36" height="30"><span>MIDBLITZ S1</span></a>
+      <nav id="menu" aria-label="Разделы турнира">
+        <a href="index.html#home">Главная</a>
+        <a href="index.html#join">Участие</a>
+        <a href="index.html#victory">Условия победы</a>
+        <a href="index.html#rules">Правила</a>
+        <a href="index.html#bans">Бан-лист</a>
+        <a href="bracket.html" aria-current="page">Сетка</a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="theme-toggle" aria-label="Тёмная тема" aria-pressed="false"></button>
+        <button type="button" id="sound" aria-label="Включить музыку">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <audio id="theme" preload="none" loop playsinline src="assets/osmotic-memory.mp3"></audio>
+        <button id="share" aria-label="Поделиться ссылкой"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span>Поделиться</span></button>
+        <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="live" data-brand="MIDBLITZ S1">
+    <section class="wrap content lit" id="bracket" aria-labelledby="bracket-title">
+      <div class="br-head">
+        <div>
+          <h1 id="bracket-title">Турнирная сетка</h1>
+          <p>16 команд <i aria-hidden="true">/</i> Одно поражение — вылет</p>
+        </div>
+        <div class="br-progress">
+          <div><span id="br-status">Первый раунд</span><strong id="br-count" aria-live="polite">0 из 15 матчей</strong></div>
+          <div id="br-track" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div id="br-mode" hidden>
+        <span>Режим организатора</span>
+        <span>Нажмите на команду, чтобы отметить победу. Повторное нажатие позволит её отменить.</span>
+        <button type="button" class="br-logout">Выйти</button>
+      </div>
+      <div id="br-switch" role="group" aria-label="Раунд турнира"></div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <image id="ruby" href="assets/ruby.webp" width="972" height="941"/>
+        <clipPath id="cut">
+          <path clip-rule="evenodd" d="M142 103 161 75 202 99 274 183 328 262 361 322 490 449 696 651 832 784 578 806 499 780 171 798 151 780 132.7 621 161 549 148 410 143 242Z M302 479 255 669 450 623Z M184 55 311 34 526 56 594 42 872 67 884 76 897 102 908 313 885 369 902 621 905 750 880 776 862 784 844 779 798 708 572 438 203 86Z M540 193 711 365 773 165Z"/>
+        </clipPath></defs></svg>
+      <div id="br-tree"></div>
+      <noscript>Чтобы увидеть пары команд, включите JavaScript в браузере.</noscript>
+      <div class="br-bottom">
+        <span>У каждой команды указан суммарный MMR</span>
+        <button type="button" id="br-copy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-2 2-2a4.25 4.25 0 1 1 6 6l-2 2m-4 4-2 2a4.25 4.25 0 0 1-6-6l2-2"/></svg>Ссылка на сетку</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="index.html#home" class="logo" aria-label="MIDBLITZ S1 — на главную"><img src="mark.svg?v=46e47cec2715" alt="" width="36" height="30"><span>MIDBLITZ S1</span></a>
+      <div class="public-info">
+        <div class="legal-links">
+          <a href="privacy.html">Конфиденциальность</a>
+          <a href="terms.html">Условия использования</a>
+          <a href="privacy.html#storage">Настройки и cookie</a>
+        </div>
+        <small>Турнир сообщества. Dota 2, игровые иконки и реплики героев принадлежат Valve.</small>
+      </div>
+      <a class="top" href="#bracket">Наверх <svg aria-hidden="true" class="icon flip" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </footer>
+  <div class="wrap" id="br-access">
+    <form id="br-login" autocomplete="off">
+      <label for="br-code"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>Организатор</label>
+      <div class="br-field">
+        <input id="br-code" type="password" aria-label="Код организатора" placeholder="Код" inputmode="numeric" pattern="[0-9]{5,6}" minlength="5" maxlength="6" autocomplete="off" required disabled>
+        <button aria-label="Войти" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </form>
+    <button class="br-logout" type="button" hidden>Выйти из режима организатора</button>
+    <span id="br-feedback" role="status">Вход пока недоступен</span>
+  </div>
+  <dialog id="br-dialog" aria-labelledby="br-d-title">
+    <div class="br-d-top"><span id="br-d-tag"></span>
+      <button id="br-close" type="button" aria-label="Закрыть" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <h3 id="br-d-title"></h3>
+    <div id="br-body"></div>
+    <div id="br-response" role="status"></div>
+  </dialog>
+  <div class="notice" role="status"></div>
+</body>
+</html>

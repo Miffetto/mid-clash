@@ -3,7 +3,12 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const header = $('header');
 const burger = $('#burger');
-const links = all('nav a');
+const links = all('nav a[href^="#"]');
+function redirectBracket() {
+  if (links.length && location.hash === '#bracket') location.replace('bracket.html');
+}
+redirectBracket();
+addEventListener('hashchange', redirectBracket);
 const sections = links.map(a => $(a.hash));
 
 function menu(open) {
@@ -12,7 +17,7 @@ function menu(open) {
 }
 burger.onclick = event => {
   menu(!header.classList.contains('open'));
-  if (!event.detail && header.classList.contains('open')) links[0].focus();
+  if (!event.detail && header.classList.contains('open')) $('nav a').focus();
 };
 matchMedia('(max-width:940px)').addEventListener('change', () => menu(false));
 document.addEventListener('click', event => {
@@ -44,86 +49,88 @@ addEventListener('scroll', trackSection, {passive:true});
 addEventListener('resize', trackSection);
 trackSection();
 
-const limit = Number($('#mmr').dataset.limit);
-const ratings = all('.mmr-fields input');
-const ratingResult = $('#mmr-sum');
-const formatRating = value => value.toLocaleString('ru-RU');
-function checkRatings() {
-  const pair = ratings.map(field => {
-    const raw = field.value.trim();
-    const amount = Number(raw.replace(/\s/g, ''));
-    const valid = !raw || (/^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$/.test(raw) &&
-      Number.isSafeInteger(amount) && amount <= Number.MAX_SAFE_INTEGER / 2);
-    field.setAttribute('aria-invalid', String(!valid));
-    return !valid ? NaN : raw ? amount : null;
-  });
-  let state = '';
-  let message = pair.every(value => value === null) ? 'Например, 6 000 + 4 000 = 10 000 MMR. Пара проходит.' : 'Введите MMR обоих игроков, чтобы проверить пару.';
-  if (pair.some(Number.isNaN)) {
-    state = 'over';
-    message = 'Введите MMR целым числом от нуля.';
-  } else if (!pair.includes(null)) {
-    const sum = pair[0] + pair[1];
-    state = sum <= limit ? 'ok' : 'over';
-    const verdict = sum <= limit ? 'пара проходит по рейтингу' :
-      'лимит превышен на ' + formatRating(sum - limit) + ' MMR';
-    message = formatRating(sum) + ' MMR — ' + verdict + '.';
-  }
-  document.querySelector('#mmr').dataset.state = state;
-  ratingResult.dataset.state = state;
-  ratingResult.textContent = message;
-}
-$('.mmr-check').hidden = false;
-ratings.forEach(field => field.addEventListener('input', checkRatings));
-addEventListener('pageshow', checkRatings);
-checkRatings();
-
-const input = $('.search input');
-const groups = all('.ban-group');
-const normalize = term => term.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
-function filter() {
-  const q = normalize(input.value);
-  const words = input.value.toLowerCase().replace(/ё/g, 'е').trim().split(/\s+/);
-  const invalid = !!input.value.trim() && !q;
-  let found = 0;
-  groups.forEach(group => {
-    let count = 0;
-    for (const item of group.querySelectorAll('li')) {
-      const name = normalize(item.textContent);
-      const alias = item.dataset.alias.toLowerCase().replace(/ё/g, 'е');
-      item.hidden = invalid || !(name.includes(q) || words.every(word => alias.includes(word)));
-      if (!item.hidden) count++;
+if ($('#mmr')) {
+  const limit = Number($('#mmr').dataset.limit);
+  const ratings = all('.mmr-fields input');
+  const ratingResult = $('#mmr-sum');
+  const formatRating = value => value.toLocaleString('ru-RU');
+  function checkRatings() {
+    const pair = ratings.map(field => {
+      const raw = field.value.trim();
+      const amount = Number(raw.replace(/\s/g, ''));
+      const valid = !raw || (/^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$/.test(raw) &&
+        Number.isSafeInteger(amount) && amount <= Number.MAX_SAFE_INTEGER / 2);
+      field.setAttribute('aria-invalid', String(!valid));
+      return !valid ? NaN : raw ? amount : null;
+    });
+    let state = '';
+    let message = pair.every(value => value === null) ? 'Например, 6 000 + 4 000 = 10 000 MMR. Пара проходит.' : 'Введите MMR обоих игроков, чтобы проверить пару.';
+    if (pair.some(Number.isNaN)) {
+      state = 'over';
+      message = 'Введите MMR целым числом от нуля.';
+    } else if (!pair.includes(null)) {
+      const sum = pair[0] + pair[1];
+      state = sum <= limit ? 'ok' : 'over';
+      const verdict = sum <= limit ? 'пара проходит по рейтингу' :
+        'лимит превышен на ' + formatRating(sum - limit) + ' MMR';
+      message = formatRating(sum) + ' MMR — ' + verdict + '.';
     }
-    group.hidden = !count;
-    group.querySelector('sup').textContent = count;
-    found += count;
+    document.querySelector('#mmr').dataset.state = state;
+    ratingResult.dataset.state = state;
+    ratingResult.textContent = message;
+  }
+  $('.mmr-check').hidden = false;
+  ratings.forEach(field => field.addEventListener('input', checkRatings));
+  addEventListener('pageshow', checkRatings);
+  checkRatings();
+
+  const input = $('.search input');
+  const groups = all('.ban-group');
+  const normalize = term => term.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
+  function filter() {
+    const q = normalize(input.value);
+    const words = input.value.toLowerCase().replace(/ё/g, 'е').trim().split(/\s+/);
+    const invalid = !!input.value.trim() && !q;
+    let found = 0;
+    groups.forEach(group => {
+      let count = 0;
+      for (const item of group.querySelectorAll('li')) {
+        const name = normalize(item.textContent);
+        const alias = item.dataset.alias.toLowerCase().replace(/ё/g, 'е');
+        item.hidden = invalid || !(name.includes(q) || words.every(word => alias.includes(word)));
+        if (!item.hidden) count++;
+      }
+      group.hidden = !count;
+      group.querySelector('sup').textContent = count;
+      found += count;
+    });
+    $('.result').textContent = !q && !invalid ? '' : found ? 'Совпадений в бан-листе — ' + found :
+      'Совпадений нет. Проверьте написание или введите название на английском.';
+    $('#reset').hidden = !input.value;
+    trackSection();
+  }
+  input.addEventListener('input', filter);
+  addEventListener('pageshow', filter);
+  $('#reset').onclick = () => {
+    input.value = '';
+    filter();
+    input.focus({preventScroll:true});
+  };
+  $('#print').onclick = () => window.print();
+  let savedQuery;
+  addEventListener('beforeprint', () => {
+    if (savedQuery !== undefined) return;
+    savedQuery = input.value;
+    input.value = '';
+    filter();
   });
-  $('.result').textContent = !q && !invalid ? '' : found ? 'Совпадений в бан-листе — ' + found :
-    'Совпадений нет. Проверьте написание или введите название на английском.';
-  $('#reset').hidden = !input.value;
-  trackSection();
+  addEventListener('afterprint', () => {
+    if (savedQuery === undefined) return;
+    input.value = savedQuery;
+    savedQuery = undefined;
+    filter();
+  });
 }
-input.addEventListener('input', filter);
-addEventListener('pageshow', filter);
-$('#reset').onclick = () => {
-  input.value = '';
-  filter();
-  input.focus({preventScroll:true});
-};
-$('#print').onclick = () => window.print();
-let savedQuery;
-addEventListener('beforeprint', () => {
-  if (savedQuery !== undefined) return;
-  savedQuery = input.value;
-  input.value = '';
-  filter();
-});
-addEventListener('afterprint', () => {
-  if (savedQuery === undefined) return;
-  input.value = savedQuery;
-  savedQuery = undefined;
-  filter();
-});
 
 let timeout;
 function notify(text) {
@@ -134,7 +141,7 @@ function notify(text) {
   timeout = setTimeout(() => el.classList.remove('active'), 2400);
 }
 $('#share').onclick = async () => {
-  const base = location.protocol === 'file:' ? 'https://miffetto.github.io/mid-clash/' : location.origin + location.pathname;
+  const base = location.protocol === 'file:' ? 'https://miffetto.github.io/mid-clash/' + (links.length ? '' : 'bracket.html') : location.origin + location.pathname;
   const url = base + (sections.some(section => '#' + section.id === location.hash) || location.hash === '#mmr' ? location.hash : '');
   try {
     if (navigator.share && matchMedia('(pointer:coarse)').matches) {

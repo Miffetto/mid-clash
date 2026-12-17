@@ -1,6 +1,8 @@
 /* MIDBLITZ S1 • the draw follows the site's linen and night palettes. */
-@media(min-width:941px) and (max-width:1280px){nav{gap:clamp(14px,1.8vw,22px)}}
+main{padding-top:var(--bar)}
+#bracket-title{margin:0;font:800 clamp(42px,4.55vw,82px)/1.13 Manrope,Arial,sans-serif;letter-spacing:-.069em}
 #bracket{
+  border-top:0;
   --bridge:clamp(32px,3.8vw,78px);
   --wire:color-mix(in srgb,var(--ink) 30%,transparent);
   --pitch:clamp(94px,6.45vw,114px);

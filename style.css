@@ -32,6 +32,7 @@ header.solid,header.open{background:#ebe1d6ed;backdrop-filter:blur(20px) saturat
 .logo{font-weight:800;letter-spacing:-.065em;word-spacing:.12em;white-space:nowrap;flex:none;font-size:clamp(19px,1.52vw,25px);gap:10px;line-height:1;color:#0b0a09}
 .logo img{width:1.54em;height:auto;transition:transform .48s var(--ease)}
 nav{gap:clamp(16px,2.4vw,47px);height:100%}
+@media(min-width:941px) and (max-width:1280px){nav{gap:clamp(14px,1.8vw,22px)}}
 nav a,.tools{font-size:clamp(14px,1.02vw,17px);font-weight:700}
 nav a{height:100%;display:flex;align-items:center;position:relative;color:#4f4a47}
 nav a:after{content:'';position:absolute;inset:auto 0 -1px;height:2px;background:var(--ruby);transition:transform .42s var(--ease);transform:scaleX(0);transform-origin:left}
