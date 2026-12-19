@@ -5,7 +5,7 @@ const midblitzDraw = (() => {
     null, ['НАШАRUSSIA',9800], ['Кохма прайм',9900], ['пашибники',8500], ['массивные',4000],
     ['ЭкZотики',5000], ['Furia Team',4000], ['Пати Дуо',1700], ['W Team',7000],
     ['Bubabzov',3600], ['chenmoggers',5000], ['slaviki team',3700], ['Predators',9200],
-    ['Team Raki',9500], ['Вериteam',10000], ['Elya team',4700], ['Teen spirit',2045]
+    ['Team Raki',9500], ['Вериteam',10000], ['Elya team',8700], ['Teen spirit',2045]
   ];
   // Adjacent ratings minimize the total first-round gap. The two top pairs are in opposite halves.
   const draw = [[14,2],[12,3],[5,15],[11,9],[1,13],[8,10],[4,6],[16,7]];
